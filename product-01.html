@@ -13,6 +13,159 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
+        /* Product Gallery Colourway Slider */
+        .product-gallery {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .listing-image-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            max-height: 620px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-fav-btn {
+            z-index: 25 !important;
+        }
+
+        .gallery-slider-viewport {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+            transition: opacity 0.45s ease;
+            touch-action: pan-y;
+        }
+
+        .gallery-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            will-change: transform;
+        }
+
+        .gallery-slide {
+            min-width: 100%;
+            width: 100%;
+            height: 100%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .gallery-slide img.slide-cutout {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: 100% !important;
+            max-height: 100% !important;
+            object-fit: contain !important;
+            display: block;
+            user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        .gallery-slide img.slide-photo {
+            max-width: 100% !important;
+            max-height: 100% !important;
+            width: auto !important;
+            height: auto !important;
+            object-fit: contain !important;
+            border-radius: 6px;
+            display: block;
+            user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        .gallery-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 20;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(234, 221, 211, 0.28);
+            background: rgba(18, 3, 5, 0.65);
+            backdrop-filter: blur(4px);
+            color: #f2e2c4;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .gallery-nav-btn.visible {
+            opacity: 0.9;
+            pointer-events: auto;
+        }
+
+        .gallery-nav-btn.visible:hover {
+            background: rgba(18, 3, 5, 0.92);
+            opacity: 1;
+        }
+
+        .gallery-nav-btn.visible.disabled {
+            opacity: 0.28;
+            cursor: default;
+        }
+
+        .gallery-nav-btn.prev {
+            left: 12px;
+        }
+
+        .gallery-nav-btn.next {
+            right: 12px;
+        }
+
+        .gallery-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 14px;
+            min-height: 18px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-dots.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .gallery-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            border: none;
+            padding: 0;
+            background: rgba(234, 221, 211, 0.32);
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .gallery-dot.active {
+            background: #f2e2c4;
+            transform: scale(1.3);
+        }
+
         /* Transparent Native Size Chart */
         .size-chart-section {
             width: 100%;
@@ -152,6 +305,41 @@
         }
 
         @media (max-width: 768px) {
+            .product-gallery {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .listing-image-container {
+                width: 100%;
+                aspect-ratio: 4 / 5;
+                max-height: 68vh;
+            }
+
+            .gallery-nav-btn {
+                width: 34px;
+                height: 34px;
+                font-size: 0.82rem;
+            }
+
+            .gallery-nav-btn.prev {
+                left: 8px;
+            }
+
+            .gallery-nav-btn.next {
+                right: 8px;
+            }
+
+            .gallery-dots {
+                margin-top: 10px;
+                gap: 9px;
+            }
+
+            .gallery-dot {
+                width: 8px;
+                height: 8px;
+            }
+
             .size-chart-section {
                 margin: 36px auto 28px;
                 padding: 0 12px;
@@ -220,10 +408,27 @@
                             <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1792933527/image-removebg-preview3.png" alt="Unliked" class="fav-icon-unliked">
                             <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1792999233/56.png" alt="Liked" class="fav-icon-liked">
                         </button>
-                        
-                        <!-- Main Image defaults to the first promo image -->
-                        <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1794584804/IMG_9937.jpg" alt="Duality Sports Bra" class="transparent-product-img" id="main-product-image">
+
+                        <!-- Slider Arrows (shown once a colourway is selected) -->
+                        <button type="button" class="gallery-nav-btn prev" id="gallery-prev" aria-label="Previous image">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button type="button" class="gallery-nav-btn next" id="gallery-next" aria-label="Next image">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                        <!-- Sliding Viewport -->
+                        <div class="gallery-slider-viewport" id="gallery-viewport">
+                            <div class="gallery-track" id="gallery-track">
+                                <div class="gallery-slide">
+                                    <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1794584804/IMG_9937.jpg" alt="Duality Sports Bra" class="transparent-product-img slide-photo" id="main-product-image">
+                                </div>
+                            </div>
+                        </div>
                     </div>
+
+                    <!-- Pagination Dots -->
+                    <div class="gallery-dots" id="gallery-dots" aria-label="Product gallery pagination"></div>
                 </div>
                 
                 <!-- Product Info -->
@@ -421,7 +626,7 @@
     </div>
 
     <script>
-        // --- BACKGROUND ASSET PRELOADER ---
+        // --- IMAGE ASSETS & BACKGROUND PRELOADER ---
         const promoImages = [
             { src: 'https://res.cloudinary.com/bqio04wg/image/upload/v1794584804/IMG_9937.jpg', duration: 3000 },
             { src: 'https://res.cloudinary.com/bqio04wg/image/upload/v1794584800/IMG_9939.jpg', duration: 2000 },
@@ -429,19 +634,47 @@
             { src: 'https://res.cloudinary.com/bqio04wg/image/upload/v1794584799/IMG_9940.jpg', duration: 2000 }
         ];
 
-        // Silently downloads promo images into browser cache instantly
+        // First image in every colourway is the original transparent cutout; extra gallery slides follow
+        const colorGalleries = {
+            'Dark Cherry': [
+                { src: 'https://res.cloudinary.com/bqio04wg/image/upload/v1793040257/photo_2026-10-27_02-42-42-removebg-preview.png', type: 'cutout' },
+                { src: 'https://res.cloudinary.com/bqio04wg/image/upload/v1795888887/BB1E93AB-8086-4E8E-AC02-A01C22B0068A.jpg', type: 'photo' }
+            ],
+            'Olive Veil': [
+                { src: 'https://res.cloudinary.com/bqio04wg/image/upload/v1793081803/30b4ddd1-cedc-4910-bc84-a195e6891bca-removebg-preview.png', type: 'cutout' },
+                { src: 'https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/3844A1BF-1FD6-4096-A1EB-49215FF7ED3B.jpg', type: 'photo' },
+                { src: 'https://res.cloudinary.com/bqio04wg/image/upload/v1795888880/IMG_9234.jpg', type: 'photo' }
+            ],
+            'Rosewood': [
+                { src: 'https://res.cloudinary.com/bqio04wg/image/upload/v1793040256/photo_2026-10-27_02-42-37-removebg-preview.png', type: 'cutout' },
+                { src: 'https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/9B504F7F-42F0-4757-8CFF-74634701665F.jpg', type: 'photo' },
+                { src: 'https://res.cloudinary.com/bqio04wg/image/upload/v1795888887/IMG_0152.jpg', type: 'photo' }
+            ],
+            'Midnight Mist': [
+                { src: 'https://res.cloudinary.com/bqio04wg/image/upload/v1793040257/photo_2026-10-27_02-42-44-removebg-preview.png', type: 'cutout' },
+                { src: 'https://res.cloudinary.com/bqio04wg/image/upload/v1795888878/3C674863-7BA2-4E0E-B099-BE9E7C379A0B.jpg', type: 'photo' },
+                { src: 'https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/3844A1BF-1FD6-4096-A1EB-49215FF7ED3B.jpg', type: 'photo' }
+            ],
+            'Cocoa Creme': [
+                { src: 'https://res.cloudinary.com/bqio04wg/image/upload/v1793001294/photo_2026-10-26_15-52-31-removebg-preview.png', type: 'cutout' },
+                { src: 'https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/E477E3D0-F3F7-4469-8BF2-665958838D12.jpg', type: 'photo' }
+            ]
+        };
+
+        // Preload intro promo images
         promoImages.forEach(img => {
             const preloader = new Image();
             preloader.src = img.src;
         });
 
-        // Silently downloads all color variant images into browser cache instantly
-        const colorSwatches = document.querySelectorAll('.color-swatch');
-        colorSwatches.forEach(swatch => {
+        // Preload all colourway cutouts and lifestyle gallery photos
+        Object.values(colorGalleries).flat().forEach(item => {
             const preloader = new Image();
-            preloader.src = swatch.getAttribute('data-image');
+            preloader.src = item.src;
         });
         // -----------------------------------
+
+        const colorSwatches = document.querySelectorAll('.color-swatch');
 
         // Shared Memory
         let cart = JSON.parse(localStorage.getItem('mm_cart')) || [];
@@ -513,7 +746,12 @@
             });
         }
 
-        // --- AUTOMATED PROMO CROSSFADE GALLERY LOGIC ---
+        // --- INTRO PROMO SLIDESHOW + COLOURWAY SLIDER GALLERY ---
+        const galleryViewport = document.getElementById('gallery-viewport');
+        const galleryTrack = document.getElementById('gallery-track');
+        const galleryPrevBtn = document.getElementById('gallery-prev');
+        const galleryNextBtn = document.getElementById('gallery-next');
+        const galleryDots = document.getElementById('gallery-dots');
         const mainImage = document.getElementById('main-product-image');
         const colorLabelDisplay = document.getElementById('color-label-display');
         
@@ -522,26 +760,157 @@
         let fadeTimer = null;
         let isSlideshowActive = true;
 
-        function showNextSlide() {
+        let activeColorGallery = [];
+        let currentGalleryIndex = 0;
+        let activeRenderedColor = null;
+
+        function showNextPromoSlide() {
             if (!isSlideshowActive) return;
             currentSlide = (currentSlide + 1) % promoImages.length;
             const nextPromo = promoImages[currentSlide];
             
-            mainImage.style.opacity = 0;
+            galleryViewport.style.opacity = 0;
             fadeTimer = setTimeout(() => {
                 if (!isSlideshowActive) return; 
                 mainImage.src = nextPromo.src;
-                mainImage.style.opacity = 1;
-                slideTimer = setTimeout(showNextSlide, nextPromo.duration);
-            }, 600); 
+                galleryViewport.style.opacity = 1;
+                slideTimer = setTimeout(showNextPromoSlide, nextPromo.duration);
+            }, 450); 
         }
 
-        // Start initial slideshow on page load
-        slideTimer = setTimeout(showNextSlide, promoImages[0].duration);
+        // Start initial promo slideshow on page load
+        slideTimer = setTimeout(showNextPromoSlide, promoImages[0].duration);
+
+        function updateSliderPosition(animate = true) {
+            galleryTrack.style.transition = animate
+                ? 'transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1)'
+                : 'none';
+            galleryTrack.style.transform = `translateX(-${currentGalleryIndex * 100}%)`;
+
+            const dots = galleryDots.querySelectorAll('.gallery-dot');
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentGalleryIndex);
+            });
+
+            const hasMultiple = activeColorGallery.length > 1;
+            galleryPrevBtn.classList.toggle('visible', hasMultiple);
+            galleryNextBtn.classList.toggle('visible', hasMultiple);
+            galleryDots.classList.toggle('visible', hasMultiple);
+
+            galleryPrevBtn.classList.toggle('disabled', currentGalleryIndex === 0);
+            galleryNextBtn.classList.toggle('disabled', currentGalleryIndex === activeColorGallery.length - 1);
+        }
+
+        function goToGallerySlide(index) {
+            if (isSlideshowActive || activeColorGallery.length === 0) return;
+            const clamped = Math.max(0, Math.min(index, activeColorGallery.length - 1));
+            currentGalleryIndex = clamped;
+            updateSliderPosition(true);
+        }
+
+        function renderColorGallery(colorName) {
+            const images = colorGalleries[colorName] || [];
+            activeColorGallery = images;
+            currentGalleryIndex = 0;
+            activeRenderedColor = colorName;
+
+            galleryTrack.innerHTML = images.map((item, idx) => `
+                <div class="gallery-slide">
+                    <img
+                        src="${item.src}"
+                        alt="Duality Sports Bra - ${colorName} (${idx + 1})"
+                        class="transparent-product-img ${item.type === 'cutout' ? 'slide-cutout' : 'slide-photo'}"
+                    >
+                </div>
+            `).join('');
+
+            galleryDots.innerHTML = images.map((_, idx) => `
+                <button
+                    type="button"
+                    class="gallery-dot ${idx === 0 ? 'active' : ''}"
+                    aria-label="View image ${idx + 1}"
+                    data-index="${idx}"
+                ></button>
+            `).join('');
+
+            galleryDots.querySelectorAll('.gallery-dot').forEach(dot => {
+                dot.addEventListener('click', () => {
+                    goToGallerySlide(Number(dot.getAttribute('data-index')));
+                });
+            });
+
+            updateSliderPosition(false);
+        }
+
+        galleryPrevBtn.addEventListener('click', () => {
+            if (currentGalleryIndex > 0) goToGallerySlide(currentGalleryIndex - 1);
+        });
+
+        galleryNextBtn.addEventListener('click', () => {
+            if (currentGalleryIndex < activeColorGallery.length - 1) goToGallerySlide(currentGalleryIndex + 1);
+        });
+
+        // Mobile Touch Swipe Support (preserves vertical page scroll)
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchDeltaX = 0;
+        let isHorizontalSwipe = null;
+        let isDraggingGallery = false;
+
+        galleryViewport.addEventListener('touchstart', (e) => {
+            if (isSlideshowActive || activeColorGallery.length <= 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            touchDeltaX = 0;
+            isHorizontalSwipe = null;
+            isDraggingGallery = true;
+            galleryTrack.style.transition = 'none';
+        }, { passive: true });
+
+        galleryViewport.addEventListener('touchmove', (e) => {
+            if (!isDraggingGallery) return;
+            const currentX = e.touches[0].clientX;
+            const currentY = e.touches[0].clientY;
+            const dx = currentX - touchStartX;
+            const dy = currentY - touchStartY;
+
+            if (isHorizontalSwipe === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+                isHorizontalSwipe = Math.abs(dx) > Math.abs(dy);
+            }
+
+            if (isHorizontalSwipe) {
+                e.preventDefault();
+                // Add subtle edge resistance when pulling past first or last slide
+                const atStart = currentGalleryIndex === 0 && dx > 0;
+                const atEnd = currentGalleryIndex === activeColorGallery.length - 1 && dx < 0;
+                touchDeltaX = (atStart || atEnd) ? dx * 0.28 : dx;
+
+                const width = galleryViewport.offsetWidth || 1;
+                const percentOffset = (touchDeltaX / width) * 100;
+                galleryTrack.style.transform = `translateX(${-(currentGalleryIndex * 100) + percentOffset}%)`;
+            }
+        }, { passive: false });
+
+        galleryViewport.addEventListener('touchend', () => {
+            if (!isDraggingGallery) return;
+            isDraggingGallery = false;
+
+            if (isHorizontalSwipe) {
+                const threshold = Math.min(55, (galleryViewport.offsetWidth || 300) * 0.18);
+                if (touchDeltaX < -threshold && currentGalleryIndex < activeColorGallery.length - 1) {
+                    goToGallerySlide(currentGalleryIndex + 1);
+                } else if (touchDeltaX > threshold && currentGalleryIndex > 0) {
+                    goToGallerySlide(currentGalleryIndex - 1);
+                } else {
+                    updateSliderPosition(true);
+                }
+            }
+            isHorizontalSwipe = null;
+        });
 
         colorSwatches.forEach(swatch => {
             swatch.addEventListener('click', () => {
-                // Permanently stop the slideshow once any colourway is clicked
+                // Permanently stop the intro slideshow once any colourway is clicked
                 const wasSlideshowActive = isSlideshowActive;
                 isSlideshowActive = false;
                 clearTimeout(slideTimer);
@@ -551,21 +920,20 @@
                 swatch.classList.add('active');
                 selectedColor = swatch.getAttribute('data-name');
                 colorLabelDisplay.textContent = selectedColor.toUpperCase();
-                
-                const newImgSrc = swatch.getAttribute('data-image');
 
-                // Avoid a pointless blink if they click the exact colour already displayed
-                if (!wasSlideshowActive && mainImage.src === newImgSrc) {
-                    mainImage.style.opacity = 1;
+                // If clicking the exact colour already rendered, smoothly slide back to the first cutout image
+                if (!wasSlideshowActive && activeRenderedColor === selectedColor) {
+                    galleryViewport.style.opacity = 1;
+                    goToGallerySlide(0);
                     return;
                 }
                 
-                // Keep smooth fade transition between all colourway product images
-                mainImage.style.opacity = 0; 
+                // Keep smooth fade transition when switching between colourways
+                galleryViewport.style.opacity = 0; 
                 fadeTimer = setTimeout(() => {
-                    mainImage.src = newImgSrc;
-                    mainImage.style.opacity = 1;
-                }, 600);
+                    renderColorGallery(selectedColor);
+                    galleryViewport.style.opacity = 1;
+                }, 450);
             });
         });
         // ---------------------------------------------
