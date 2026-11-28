@@ -20,7 +20,7 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <!-- Mobile Card Title Fix (Prevents VELVET ARMOUR from clipping outside the card border) -->
+    <!-- Mobile Card Title Fix & Legal Modal Styling -->
     <style>
         @media (max-width: 768px) {
             .collections-grid .card .card-content {
@@ -37,6 +37,101 @@
                 white-space: normal !important;
                 max-width: 100% !important;
                 text-align: center;
+            }
+        }
+
+        /* Legal Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: rgba(11, 3, 4, 0.85);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal.active-modal {
+            display: flex !important;
+        }
+
+        .modal .modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 680px;
+            max-height: 82vh;
+            overflow-y: auto;
+            background-color: #120305;
+            border: 1px solid rgba(234, 221, 211, 0.22);
+            border-radius: 4px;
+            padding: 36px 32px;
+            color: #eaddd3;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            box-sizing: border-box;
+            text-align: left;
+        }
+
+        .modal .modal-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.45rem;
+            letter-spacing: 0.1em;
+            color: #f2e2c4;
+            margin: 0 28px 6px 0;
+            text-transform: uppercase;
+        }
+
+        .modal .modal-content .legal-updated {
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.55;
+            margin: 0 0 22px;
+        }
+
+        .modal .modal-content h3 {
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #f2e2c4;
+            margin: 20px 0 6px;
+        }
+
+        .modal .modal-content p {
+            font-size: 0.86rem;
+            opacity: 0.85;
+            margin: 0 0 12px;
+        }
+
+        .modal .modal-content a {
+            color: #f2e2c4;
+            text-decoration: underline;
+        }
+
+        .modal .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 22px;
+            font-size: 1.9rem;
+            line-height: 1;
+            color: #eaddd3;
+            cursor: pointer;
+            opacity: 0.75;
+            transition: opacity 0.2s ease;
+        }
+
+        .modal .close-btn:hover {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .modal .modal-content {
+                padding: 28px 20px;
+                max-height: 85vh;
             }
         }
     </style>
@@ -193,17 +288,57 @@
         </div>
     </div>
 
-    <!-- Modals -->
-    <div id="tos-modal" class="modal">
+    <!-- Legal Modals (data-nosnippet prevents Google from pulling legal text into search summaries) -->
+    <div id="tos-modal" class="modal" data-nosnippet>
         <div class="modal-content">
-            <span class="close-btn">&times;</span>
+            <span class="close-btn" aria-label="Close Terms of Service">&times;</span>
             <h2>Terms of Service</h2>
+            <p class="legal-updated">Effective Date: November 2026</p>
+
+            <p>Welcome to <strong>mentalmonster</strong> (operated by mentalmonster Pte. Ltd., Singapore). By accessing mentalmonster.shop and placing an order for our fitness apparel, you agree to be bound by the following Terms of Service.</p>
+
+            <h3>1. Products &amp; Pricing</h3>
+            <p>All prices listed on mentalmonster.shop are in Singapore Dollars (SGD). We strive to display product colours, sizing, and imagery as accurately as possible, though slight variations may occur depending on your screen settings. All items are subject to availability, and we reserve the right to update pricing or discontinue items at any time.</p>
+
+            <h3>2. Orders &amp; Payment</h3>
+            <p>Payments are securely processed through Stripe. An order is confirmed once payment clears and you receive an automated order confirmation email with your unique Order ID. Promotional codes must be applied at checkout and cannot be retroactively added after an order is completed.</p>
+
+            <h3>3. Shipping &amp; Delivery (Singapore)</h3>
+            <p>We currently ship within Singapore. Standard Delivery takes an estimated 3–5 business days ($5.00 SGD, or complimentary for orders of $120.00 SGD and above), and Next Day Express Delivery takes 1 business day ($15.00 SGD). Please ensure your shipping address, postal code, and unit number are accurate at checkout. If you need to update your shipping details before dispatch, contact us immediately.</p>
+
+            <h3>4. Exchanges, Returns &amp; Defective Items</h3>
+            <p>Due to hygiene reasons for activewear and sports bras, all sales are generally final unless an item arrives damaged, defective, or incorrect. If you receive a faulty or wrong item, please reach out within 7 days of delivery with your Order ID and clear photos of the unworn garment with tags intact so we can arrange an exchange or resolution.</p>
+
+            <h3>5. Intellectual Property</h3>
+            <p>All logos, brand assets, product photography, graphics, and copy on mentalmonster.shop belong exclusively to mentalmonster Pte. Ltd. and may not be copied, reproduced, or used commercially without written permission.</p>
+
+            <h3>6. Governing Law &amp; Contact</h3>
+            <p>These Terms are governed by the laws of the Republic of Singapore. For order inquiries or shipping updates, email us at <a href="mailto:mentalmonster00@gmail.com">mentalmonster00@gmail.com</a> or <a href="mailto:inquiries@mentalmonster.com">inquiries@mentalmonster.com</a>, or WhatsApp/call <a href="tel:+6591128186">+65 9112 8186</a>.</p>
         </div>
     </div>
-    <div id="privacy-modal" class="modal">
+
+    <div id="privacy-modal" class="modal" data-nosnippet>
         <div class="modal-content">
-            <span class="close-btn">&times;</span>
+            <span class="close-btn" aria-label="Close Privacy Policy">&times;</span>
             <h2>Privacy Policy</h2>
+            <p class="legal-updated">Effective Date: November 2026</p>
+
+            <p><strong>mentalmonster Pte. Ltd.</strong> respects your privacy and is committed to protecting your personal data in accordance with Singapore's Personal Data Protection Act 2012 (PDPA).</p>
+
+            <h3>1. Information We Collect</h3>
+            <p>When you place an order through our checkout, we collect the information necessary to process and deliver your purchase: your full name, email address, phone number, and Singapore shipping address (including postal code and unit number). On our website itself, your shopping bag and favourites list are stored locally in your browser's local storage for your convenience.</p>
+
+            <h3>2. Payment Security</h3>
+            <p>All card and digital wallet transactions are handled directly by <strong>Stripe</strong>. mentalmonster never sees, collects, or stores your full credit/debit card numbers or banking credentials on our servers.</p>
+
+            <h3>3. How We Use Your Data</h3>
+            <p>We use your personal information strictly to process and fulfill your orders, send automated order confirmation emails (via Resend), coordinate courier delivery, and assist you with customer support or shipping change requests. We do not sell, rent, or trade your personal data to third-party marketers.</p>
+
+            <h3>4. Third-Party Service Providers</h3>
+            <p>To operate our store reliably, necessary order details are shared only with essential infrastructure partners—including Stripe (payment processing), Resend (transactional receipt emails), and local delivery couriers—solely for completing your order.</p>
+
+            <h3>5. Data Retention &amp; Your Rights</h3>
+            <p>We retain order records only as long as required for fulfillment, accounting, and legal compliance in Singapore. Under the PDPA, you may request access to, correction of, or deletion of your personal data at any time by contacting us at <a href="mailto:mentalmonster00@gmail.com">mentalmonster00@gmail.com</a> or <a href="tel:+6591128186">+65 9112 8186</a>.</p>
         </div>
     </div>
 
@@ -258,6 +393,58 @@
         openFavBtn.addEventListener('click', (e) => { e.preventDefault(); toggleFavs(); });
         closeFavBtn.addEventListener('click', toggleFavs);
         favOverlay.addEventListener('click', toggleFavs);
+
+        // Terms of Service & Privacy Policy Modals
+        const tosModal = document.getElementById('tos-modal');
+        const privacyModal = document.getElementById('privacy-modal');
+        const openTosBtn = document.getElementById('open-tos');
+        const openPrivacyBtn = document.getElementById('open-privacy');
+        const modalCloseBtns = document.querySelectorAll('.modal .close-btn');
+
+        function openModal(modal) {
+            if (!modal) return;
+            modal.classList.add('active-modal');
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAllModals() {
+            [tosModal, privacyModal].forEach(modal => {
+                if (modal) {
+                    modal.classList.remove('active-modal');
+                    modal.style.display = 'none';
+                }
+            });
+            document.body.style.overflow = '';
+        }
+
+        if (openTosBtn) {
+            openTosBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal(tosModal);
+            });
+        }
+
+        if (openPrivacyBtn) {
+            openPrivacyBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal(privacyModal);
+            });
+        }
+
+        modalCloseBtns.forEach(btn => {
+            btn.addEventListener('click', closeAllModals);
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === tosModal || e.target === privacyModal) {
+                closeAllModals();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeAllModals();
+        });
 
         // Rendering & Swipe Logic
         const cartItemsContainer = document.getElementById('cart-items-container');
