@@ -8,7 +8,7 @@ Guidance for AI agents working in the **Mental Monster** repository.
 
 - **Frontend**: Static multi-page HTML, CSS, and vanilla JavaScript (no bundler or build step). Media assets are hosted on Cloudinary (`res.cloudinary.com/bqio04wg`).
 - **Backend**: Node.js + Express 5 (`server.js`, CommonJS) deployed on Render (`https://mentalmonster-backend.onrender.com`), handling Stripe Checkout creation, Stripe webhooks, Resend transactional email receipts, and Telegram order alerts.
-- **Current Catalog**: *Velvet Armour* collection (`velvet-armour.html`) — **Duality Sports Bra** (`product-01.html`, $40.00 SGD, sizes `S`/`M`/`L`/`XL`, 5 colourways) and **Cheeked Up Shorts** (`product-02.html`, $40.00 SGD, sizes `S`/`M`/`L`/`XL`, 6 placeholder colourways). *The Relentless* collection is listed as coming soon.
+- **Current Catalog**: *Velvet Armour* collection (`velvet-armour.html`) — **Duality Sports Bra** (`product-01.html`, $40.00 SGD, sizes `S`/`M`/`L`/`XL`, 5 colourways) and **Cheeked Up Shorts** (`product-02.html`, $40.00 SGD, sizes `XS`/`S`/`M`/`L`/`XL`, 6 placeholder colourways). *The Relentless* collection is listed as coming soon.
 
 ## Repository Structure
 
