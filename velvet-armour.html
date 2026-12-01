@@ -52,54 +52,66 @@
             position: relative;
             display: flex;
             flex-direction: column;
-            aspect-ratio: 1 / 1;
             border: 1px solid var(--card-border);
             overflow: hidden;
             background-color: #0b0304;
             text-decoration: none;
             color: var(--text-light);
-        }
-
-        .product-square-card img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 22%;
-            transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.4s ease;
-        }
-
-        .product-square-card::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                to top,
-                rgba(11, 3, 4, 0.9) 0%,
-                rgba(11, 3, 4, 0.42) 40%,
-                rgba(11, 3, 4, 0.08) 75%,
-                rgba(11, 3, 4, 0) 100%
-            );
-            z-index: 1;
-            transition: opacity 0.35s ease;
+            transition: border-color 0.3s ease;
         }
 
         .product-square-card:hover {
             opacity: 1;
+            border-color: rgba(242, 226, 196, 0.45);
         }
 
-        .product-square-card:hover img {
+        .product-square-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background-color: #0b0304;
+        }
+
+        .product-square-media img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center center;
+            transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .product-square-media img.duality-cover-img {
+            object-position: center 52%;
+        }
+
+        .product-square-media img.shorts-cover-img {
+            object-position: 56% 50%;
+            transform: scale(1.14) translateY(-5%);
+        }
+
+        .product-square-card:hover .product-square-media img.duality-cover-img {
             transform: scale(1.04);
         }
 
-        .product-square-card .card-content.bottom-aligned {
-            padding: 0 1.25rem 2.25rem;
+        .product-square-card:hover .product-square-media img.shorts-cover-img {
+            transform: scale(1.19) translateY(-5%);
+        }
+
+        .product-square-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 1.5rem 1.25rem 1.75rem;
+            border-top: 1px solid rgba(234, 221, 211, 0.14);
+            background-color: #0b0304;
         }
 
         .product-square-title {
             font-family: var(--font-serif);
-            font-size: clamp(1.5rem, 3vw, 2.55rem);
+            font-size: clamp(1.35rem, 2.6vw, 2.2rem);
             font-weight: 400;
             line-height: 1.1;
             letter-spacing: 0.08em;
@@ -112,7 +124,7 @@
             font-size: 0.78rem;
             letter-spacing: 2px;
             color: var(--gold-accent);
-            margin-top: 0.25rem;
+            margin-top: 0.3rem;
             opacity: 0.95;
         }
 
@@ -219,8 +231,8 @@
                 gap: 0.65rem;
             }
 
-            .product-square-card .card-content.bottom-aligned {
-                padding: 0 0.5rem 1rem;
+            .product-square-info {
+                padding: 0.9rem 0.5rem 1.05rem;
             }
 
             .product-square-title {
@@ -298,8 +310,10 @@
 
             <section class="products-grid" aria-label="Velvet Armour Products">
                 <a href="product-01.html" class="product-square-card">
-                    <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/864D00EB-0223-4984-97EB-7200BFBFBA6F.jpg" alt="Duality Sports Bra">
-                    <div class="card-content bottom-aligned shadow-text">
+                    <div class="product-square-media">
+                        <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/864D00EB-0223-4984-97EB-7200BFBFBA6F.jpg" alt="Duality Sports Bra" class="duality-cover-img">
+                    </div>
+                    <div class="product-square-info">
                         <h2 class="product-square-title">DUALITY</h2>
                         <span class="card-subtitle">SPORTS BRA</span>
                         <span class="product-square-price">$40.00 SGD</span>
@@ -313,8 +327,10 @@
                 </a>
 
                 <a href="product-02.html" class="product-square-card">
-                    <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/E477E3D0-F3F7-4469-8BF2-665958838D12.jpg" alt="Cheeked Up Shorts">
-                    <div class="card-content bottom-aligned shadow-text">
+                    <div class="product-square-media">
+                        <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1794584800/IMG_9939.jpg" alt="Cheeked Up Shorts" class="shorts-cover-img">
+                    </div>
+                    <div class="product-square-info">
                         <h2 class="product-square-title">CHEEKED UP</h2>
                         <span class="card-subtitle">SHORTS</span>
                         <span class="product-square-price">$40.00 SGD</span>
@@ -395,7 +411,7 @@
         <div class="modal-content">
             <span class="close-btn" aria-label="Close Terms of Service">&times;</span>
             <h2>Terms of Service</h2>
-            <p class="legal-updated">Effective Date: November 2026</p>
+            <p class="legal-updated">Effective Date: December 2026</p>
 
             <p>Welcome to <strong>mentalmonster</strong> (operated by mentalmonster Pte. Ltd., Singapore). By accessing mentalmonster.shop and placing an order for our fitness apparel, you agree to be bound by the following Terms of Service.</p>
 
@@ -403,13 +419,13 @@
             <p>All prices listed on mentalmonster.shop are in Singapore Dollars (SGD). We strive to display product colours, sizing, and imagery as accurately as possible, though slight variations may occur depending on your screen settings. All items are subject to availability, and we reserve the right to update pricing or discontinue items at any time.</p>
 
             <h3>2. Orders &amp; Payment</h3>
-            <p>Payments are securely processed through Stripe. An order is confirmed once payment clears and you receive an automated order confirmation email with your unique Order ID. Promotional codes must be applied at checkout and cannot be retroactively added after an order is completed.</p>
+            <p>Payments are securely processed through Stripe. An order is confirmed once payment clears and you receive an automated order confirmation email with your unique Order ID. Promotional codes must be applied at checkout before completing payment and cannot be retroactively added after an order is placed.</p>
 
             <h3>3. Shipping &amp; Delivery (Singapore)</h3>
-            <p>We currently ship within Singapore. Standard Delivery takes an estimated 3–5 business days ($5.00 SGD, or complimentary for orders of $120.00 SGD and above), and Next Day Express Delivery takes 1 business day ($15.00 SGD). Please ensure your shipping address, postal code, and unit number are accurate at checkout. If you need to update your shipping details before dispatch, contact us immediately.</p>
+            <p>We currently ship within Singapore. Standard Delivery takes an estimated 3–5 business days ($5.00 SGD, or complimentary for orders with a subtotal of $120.00 SGD and above before promotional discounts), and Next Day Express Delivery takes 1 business day ($15.00 SGD). Please ensure your shipping address, postal code, and unit number are accurate at checkout. If you need to update your shipping details before dispatch, contact us immediately.</p>
 
             <h3>4. Exchanges, Returns &amp; Defective Items</h3>
-            <p>Due to hygiene reasons for activewear and sports bras, all sales are generally final unless an item arrives damaged, defective, or incorrect. If you receive a faulty or wrong item, please reach out within 7 days of delivery with your Order ID and clear photos of the unworn garment with tags intact so we can arrange an exchange or resolution.</p>
+            <p>Due to hygiene reasons for activewear, sports bras, and shorts, all sales are generally final unless an item arrives damaged, defective, or incorrect. If you receive a faulty or wrong item, please reach out within 7 days of delivery with your Order ID and clear photos of the unworn garment with tags intact so we can arrange an exchange, replacement, or refund where a replacement is unavailable. Nothing in these Terms limits your statutory consumer rights under Singapore's Consumer Protection (Fair Trading) Act (CPFTA).</p>
 
             <h3>5. Intellectual Property</h3>
             <p>All logos, brand assets, product photography, graphics, and copy on mentalmonster.shop belong exclusively to mentalmonster Pte. Ltd. and may not be copied, reproduced, or used commercially without written permission.</p>
@@ -423,24 +439,24 @@
         <div class="modal-content">
             <span class="close-btn" aria-label="Close Privacy Policy">&times;</span>
             <h2>Privacy Policy</h2>
-            <p class="legal-updated">Effective Date: November 2026</p>
+            <p class="legal-updated">Effective Date: December 2026</p>
 
             <p><strong>mentalmonster Pte. Ltd.</strong> respects your privacy and is committed to protecting your personal data in accordance with Singapore's Personal Data Protection Act 2012 (PDPA).</p>
 
-            <h3>1. Information We Collect</h3>
-            <p>When you place an order through our checkout, we collect the information necessary to process and deliver your purchase: your full name, email address, phone number, and Singapore shipping address (including postal code and unit number). On our website itself, your shopping bag and favourites list are stored locally in your browser's local storage for your convenience.</p>
+            <h3>1. Information We Collect &amp; Browser Storage</h3>
+            <p>When you place an order through our checkout, we collect the information necessary to process and deliver your purchase: your full name, email address, phone number, and Singapore shipping address (including postal code and unit number). On our website itself, your shopping bag and favourites list are stored locally in your browser's local storage. We do not use third-party advertising or cross-site tracking cookies, though standard technical request data (such as your IP address) is processed by our hosting and content delivery providers (Vercel, Cloudinary, Google Fonts, and Cloudflare cdnjs) to serve our storefront reliably.</p>
 
             <h3>2. Payment Security</h3>
             <p>All card and digital wallet transactions are handled directly by <strong>Stripe</strong>. mentalmonster never sees, collects, or stores your full credit/debit card numbers or banking credentials on our servers.</p>
 
             <h3>3. How We Use Your Data</h3>
-            <p>We use your personal information strictly to process and fulfill your orders, send automated order confirmation emails (via Resend), coordinate courier delivery, and assist you with customer support or shipping change requests. We do not sell, rent, or trade your personal data to third-party marketers.</p>
+            <p>We use your personal information strictly to process and fulfill your orders, send automated order confirmation emails, alert our fulfillment team of new orders, coordinate courier delivery, and assist you with customer support or shipping change requests. We do not sell, rent, or trade your personal data to third-party marketers.</p>
 
-            <h3>4. Third-Party Service Providers</h3>
-            <p>To operate our store reliably, necessary order details are shared only with essential infrastructure partners—including Stripe (payment processing), Resend (transactional receipt emails), and local delivery couriers—solely for completing your order.</p>
+            <h3>4. Third-Party Service Providers &amp; Overseas Transfers</h3>
+            <p>To operate our store reliably, necessary order details are shared only with essential infrastructure partners—including <strong>Stripe</strong> (payment processing), <strong>Resend</strong> (transactional receipt emails), <strong>Telegram</strong> (internal real-time order fulfillment notifications for our team), <strong>Render</strong> and <strong>Vercel</strong> (cloud server and website hosting), and <strong>local Singapore delivery couriers</strong>—solely for completing your order. Some of these infrastructure providers process data on servers located outside Singapore; where data is transferred overseas, we rely on established providers maintaining comparable data protection safeguards in accordance with the PDPA.</p>
 
-            <h3>5. Data Retention &amp; Your Rights</h3>
-            <p>We retain order records only as long as required for fulfillment, accounting, and legal compliance in Singapore. Under the PDPA, you may request access to, correction of, or deletion of your personal data at any time by contacting us at <a href="mailto:mentalmonster00@gmail.com">mentalmonster00@gmail.com</a> or <a href="tel:+6591128186">+65 9112 8186</a>.</p>
+            <h3>5. Data Retention, Your Rights &amp; Data Protection Officer</h3>
+            <p>We retain order records only as long as required for fulfillment, accounting, and legal compliance in Singapore. Under the PDPA, you may request access to, correction of, withdrawal of consent for, or deletion of your personal data at any time by contacting our <strong>Data Protection Officer (DPO)</strong> at <a href="mailto:mentalmonster00@gmail.com">mentalmonster00@gmail.com</a> or <a href="tel:+6591128186">+65 9112 8186</a>.</p>
         </div>
     </div>
 

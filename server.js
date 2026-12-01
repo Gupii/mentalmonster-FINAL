@@ -9,6 +9,23 @@ const path = require('path');
 const app = express();
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+const STRIPE_WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET || 'whsec_labk33Gsfgs46IbAq9AVVo8WlbrZX07e';
+const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '9122988639:AAH_qYI_qvGnHGN03L6OZHz9zpkaqPAbApY';
+const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '5677057623';
+
+if (!process.env.STRIPE_WEBHOOK_SECRET || !process.env.TELEGRAM_BOT_TOKEN || !process.env.TELEGRAM_CHAT_ID) {
+    console.warn('SECURITY WARNING: Configure STRIPE_WEBHOOK_SECRET, TELEGRAM_BOT_TOKEN, and TELEGRAM_CHAT_ID in environment variables and rotate any previously committed credentials.');
+}
+
+function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 app.use(cors());
 
 // ==========================================
@@ -19,7 +36,7 @@ app.post('/webhook', express.raw({ type: 'application/json' }), async (req, res)
     let event;
 
     try {
-        event = stripe.webhooks.constructEvent(req.body, sig, 'whsec_labk33Gsfgs46IbAq9AVVo8WlbrZX07e');
+        event = stripe.webhooks.constructEvent(req.body, sig, STRIPE_WEBHOOK_SECRET);
     } catch (err) {
         console.error('Webhook signature failed.', err.message);
         return res.status(400).send(`Webhook Error: ${err.message}`);
@@ -72,21 +89,21 @@ app.post('/webhook', express.raw({ type: 'application/json' }), async (req, res)
                     }
                 }
                 
-                const line1 = addr.line1 || '';
-                const line2 = addr.line2 ? `${addr.line2}<br>` : '';
-                const unitStr = unitNumber ? `<br>Unit ${unitNumber}` : '';
-                const postal = addr.postal_code || '';
-                const country = addr.country || '';
+                const line1 = escapeHtml(addr.line1 || '');
+                const line2 = addr.line2 ? `${escapeHtml(addr.line2)}<br>` : '';
+                const unitStr = unitNumber ? `<br>Unit ${escapeHtml(unitNumber)}` : '';
+                const postal = escapeHtml(addr.postal_code || '');
+                const country = escapeHtml(addr.country || '');
 
                 shippingAddressHtml = `
-                    <strong>${shippingName}</strong><br>
+                    <strong>${escapeHtml(shippingName)}</strong><br>
                     ${line1}${unitStr}<br>
                     ${line2}${postal} ${country}
                 `;
 
                 const txtLine2 = addr.line2 ? `${addr.line2}\n` : '';
                 const txtUnit = unitNumber ? `(Unit ${unitNumber})` : '';
-                plainTextAddress = `${shippingName}\n${line1} ${txtUnit}\n${txtLine2}${postal} ${country}`;
+                plainTextAddress = `${shippingName}\n${addr.line1 || ''} ${txtUnit}\n${txtLine2}${addr.postal_code || ''} ${addr.country || ''}`;
             }
 
             let cartItemsHtml = '';
@@ -94,7 +111,7 @@ app.post('/webhook', express.raw({ type: 'application/json' }), async (req, res)
                 cartItemsHtml += `
                 <tr>
                     <td style="padding: 15px 0; border-bottom: 1px solid rgba(234, 221, 211, 0.1);">
-                        <p style="margin: 0; font-size: 14px; font-weight: bold; color: #eaddd3;">${item.quantity}x ${item.description}</p>
+                        <p style="margin: 0; font-size: 14px; font-weight: bold; color: #eaddd3;">${item.quantity}x ${escapeHtml(item.description)}</p>
                     </td>
                     <td align="right" style="padding: 15px 0; border-bottom: 1px solid rgba(234, 221, 211, 0.1); font-size: 14px; color: #eaddd3;">
                         ${formatMoney(item.amount_total)}
@@ -106,9 +123,9 @@ app.post('/webhook', express.raw({ type: 'application/json' }), async (req, res)
             let htmlTemplate = fs.readFileSync(templatePath, 'utf8');
 
             htmlTemplate = htmlTemplate
-                .replace('{{order_number}}', orderNumber)
+                .replace('{{order_number}}', escapeHtml(orderNumber))
                 .replace('{{shipping_address}}', shippingAddressHtml)
-                .replace('{{customer_name}}', customerName)
+                .replace('{{customer_name}}', escapeHtml(customerName))
                 .replace('{{cart_items_html}}', cartItemsHtml)
                 .replace('{{subtotal}}', subtotal)
                 .replace('{{shipping_cost}}', shippingCost)
@@ -126,17 +143,15 @@ app.post('/webhook', express.raw({ type: 'application/json' }), async (req, res)
             else console.log(`Receipt #${orderNumber} sent successfully to:`, session.customer_details.email);
 
             try {
-                const tgToken = '9122988639:AAH_qYI_qvGnHGN03L6OZHz9zpkaqPAbApY';
-                const tgChatId = '5677057623';
                 const orderSummary = lineItems.data.map(item => `${item.quantity}x ${item.description}`).join('\n');
                 
                 const textMessage = `🚨 NEW ORDER: ${orderNumber} 🚨\nTotal: ${total}${telegramDiscountText}\nName: ${customerName}\nEmail: ${session.customer_details.email}\n\n📍 SHIPPING TO:\n${plainTextAddress}\n\n👕 ITEMS:\n${orderSummary}`;
 
-                await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
+                await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        chat_id: tgChatId,
+                        chat_id: TELEGRAM_CHAT_ID,
                         text: textMessage
                     })
                 });
@@ -166,29 +181,37 @@ const storeItems = new Map([
 app.post('/create-checkout-session', async (req, res) => {
     try {
         const { cart } = req.body;
+        if (!Array.isArray(cart) || cart.length === 0) {
+            return res.status(400).json({ error: 'Cart is empty.' });
+        }
+
         const orderId = 'MM-' + Math.floor(100000 + Math.random() * 900000);
         let cartTotalInCents = 0;
 
         const lineItems = cart.map(item => {
             const storeItem = storeItems.get(item.name);
             if (!storeItem) throw new Error(`Product ${item.name} not found.`);
-            cartTotalInCents += storeItem.priceInCents * item.qty;
+            const qty = Number(item.qty);
+            if (!Number.isInteger(qty) || qty < 1 || qty > 50) {
+                throw new Error(`Invalid quantity for ${item.name}.`);
+            }
+            cartTotalInCents += storeItem.priceInCents * qty;
 
             return {
                 price_data: {
                     currency: 'sgd',
                     product_data: {
                         name: `${item.name} (Size: ${item.size}, Colour: ${item.color})`,
-                        images: [item.img],
+                        images: item.img ? [item.img] : [],
                     },
                     unit_amount: storeItem.priceInCents,
                 },
-                quantity: item.qty,
+                quantity: qty,
             };
         });
 
         const standardShippingCost = cartTotalInCents >= 12000 ? 0 : 500;
-        const standardShippingName = cartTotalInCents >= 12000 ? 'Free Standard Delivery (Orders over $120)' : 'Standard Delivery';
+        const standardShippingName = cartTotalInCents >= 12000 ? 'Free Standard Delivery (Orders $120 & above)' : 'Standard Delivery';
 
         const session = await stripe.checkout.sessions.create({
             mode: 'payment',
