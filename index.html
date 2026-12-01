@@ -134,6 +134,197 @@
                 max-height: 85vh;
             }
         }
+
+        /* Opening Day Launch Sale Popup */
+        .launch-popup-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            background-color: rgba(11, 3, 4, 0.72);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .launch-popup-overlay.show {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .launch-popup-card {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            background: radial-gradient(circle at top, #24070c 0%, #0d0204 100%);
+            border: 1px solid rgba(242, 226, 196, 0.3);
+            border-radius: 4px;
+            padding: 34px 28px 26px;
+            text-align: center;
+            color: var(--text-light);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+            transform: translateY(12px) scale(0.98);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            box-sizing: border-box;
+        }
+
+        .launch-popup-overlay.show .launch-popup-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .launch-popup-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.55rem;
+            line-height: 1;
+            cursor: pointer;
+            opacity: 0.65;
+            transition: opacity 0.2s ease;
+            padding: 4px;
+        }
+
+        .launch-popup-close:hover {
+            opacity: 1;
+        }
+
+        .launch-popup-kicker {
+            display: block;
+            font-family: var(--font-ui);
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-accent);
+            margin-bottom: 0.55rem;
+        }
+
+        .launch-popup-title {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            line-height: 1.2;
+            color: var(--text-light);
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .launch-popup-copy {
+            font-family: var(--font-ui);
+            font-size: 0.8rem;
+            line-height: 1.65;
+            color: rgba(234, 221, 211, 0.82);
+            margin: 0.9rem 0 1.35rem;
+        }
+
+        .launch-code-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background-color: rgba(234, 221, 211, 0.05);
+            border: 1px dashed rgba(242, 226, 196, 0.45);
+            border-radius: 3px;
+            padding: 10px 12px 10px 16px;
+            margin-bottom: 1.15rem;
+        }
+
+        .launch-code-value {
+            font-family: var(--font-ui);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 3.5px;
+            color: var(--gold-accent);
+        }
+
+        .launch-copy-btn {
+            background: rgba(242, 226, 196, 0.14);
+            border: 1px solid rgba(242, 226, 196, 0.35);
+            color: var(--gold-accent);
+            font-family: var(--font-ui);
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            padding: 7px 12px;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .launch-copy-btn:hover,
+        .launch-copy-btn.copied {
+            background-color: var(--gold-accent);
+            color: var(--bg-dark);
+        }
+
+        .launch-popup-cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 0.9rem 1.25rem;
+            background-color: var(--text-light);
+            color: var(--bg-dark);
+            font-family: var(--font-ui);
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: background-color 0.25s ease;
+            box-sizing: border-box;
+        }
+
+        .launch-popup-cta:hover {
+            background-color: var(--gold-accent);
+            opacity: 1;
+        }
+
+        .launch-popup-dismiss {
+            margin-top: 0.85rem;
+            background: none;
+            border: none;
+            color: rgba(234, 221, 211, 0.52);
+            font-family: var(--font-ui);
+            font-size: 0.65rem;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .launch-popup-dismiss:hover {
+            color: var(--text-light);
+        }
+
+        @media (max-width: 768px) {
+            .launch-popup-card {
+                padding: 28px 20px 22px;
+                max-width: 340px;
+            }
+
+            .launch-popup-title {
+                font-size: 1.45rem;
+            }
+
+            .launch-popup-copy {
+                font-size: 0.76rem;
+            }
+        }
     </style>
     
     <!-- Google Fonts -->
@@ -304,7 +495,7 @@
             <p>Payments are securely processed through Stripe. An order is confirmed once payment clears and you receive an automated order confirmation email with your unique Order ID. Promotional codes must be applied at checkout before completing payment and cannot be retroactively added after an order is placed.</p>
 
             <h3>3. Shipping &amp; Delivery (Singapore)</h3>
-            <p>We currently ship within Singapore. Standard Delivery takes an estimated 3–5 business days ($5.00 SGD, or complimentary for orders with a subtotal of $120.00 SGD and above before promotional discounts), and Next Day Express Delivery takes 1 business day ($15.00 SGD). Please ensure your shipping address, postal code, and unit number are accurate at checkout. If you need to update your shipping details before dispatch, contact us immediately.</p>
+            <p>We currently ship within Singapore. Standard Delivery takes an estimated 3–5 business days ($5.00 SGD, or complimentary for orders with a subtotal of $100.00 SGD and above before promotional discounts), and Next Day Express Delivery takes 1 business day ($15.00 SGD). Please ensure your shipping address, postal code, and unit number are accurate at checkout. If you need to update your shipping details before dispatch, contact us immediately.</p>
 
             <h3>4. Exchanges, Returns &amp; Defective Items</h3>
             <p>Due to hygiene reasons for activewear, sports bras, and shorts, all sales are generally final unless an item arrives damaged, defective, or incorrect. If you receive a faulty or wrong item, please reach out within 7 days of delivery with your Order ID and clear photos of the unworn garment with tags intact so we can arrange an exchange, replacement, or refund where a replacement is unavailable. Nothing in these Terms limits your statutory consumer rights under Singapore's Consumer Protection (Fair Trading) Act (CPFTA).</p>
@@ -339,6 +530,32 @@
 
             <h3>5. Data Retention, Your Rights &amp; Data Protection Officer</h3>
             <p>We retain order records only as long as required for fulfillment, accounting, and legal compliance in Singapore. Under the PDPA, you may request access to, correction of, withdrawal of consent for, or deletion of your personal data at any time by contacting our <strong>Data Protection Officer (DPO)</strong> at <a href="mailto:mentalmonster00@gmail.com">mentalmonster00@gmail.com</a> or <a href="tel:+6591128186">+65 9112 8186</a>.</p>
+        </div>
+    </div>
+
+    <!-- Opening Day Launch Sale Popup -->
+    <div id="launch-popup" class="launch-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="launch-popup-heading" data-nosnippet>
+        <div class="launch-popup-card">
+            <button type="button" class="launch-popup-close" id="close-launch-popup" aria-label="Close launch sale notice">&times;</button>
+            <span class="launch-popup-kicker">Opening Day Launch Sale</span>
+            <h2 class="launch-popup-title" id="launch-popup-heading">15% Off Your Order</h2>
+            <div class="diamond-divider-container small">
+                <div class="line-left"></div>
+                <div class="diamond">♦</div>
+                <div class="line-right"></div>
+            </div>
+            <p class="launch-popup-copy">
+                Celebrate opening day with <strong>15% off</strong> your Velvet Armour order. Apply the code below at checkout — plus enjoy free Singapore delivery on orders $100 &amp; above.
+            </p>
+            <div class="launch-code-box">
+                <span class="launch-code-value" id="launch-promo-code">FIRSTBITE</span>
+                <button type="button" class="launch-copy-btn" id="copy-launch-code">Copy Code</button>
+            </div>
+            <a href="velvet-armour.html" class="launch-popup-cta" id="launch-popup-shop">
+                <span>Shop Velvet Armour</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <button type="button" class="launch-popup-dismiss" id="dismiss-launch-popup">Continue Browsing</button>
         </div>
     </div>
 
@@ -443,8 +660,70 @@
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeAllModals();
+            if (e.key === 'Escape') {
+                closeAllModals();
+                closeLaunchPopup();
+            }
         });
+
+        // Opening Day Launch Sale Popup (shows 2.5s after landing, once per session)
+        const launchPopup = document.getElementById('launch-popup');
+        const closeLaunchBtn = document.getElementById('close-launch-popup');
+        const dismissLaunchBtn = document.getElementById('dismiss-launch-popup');
+        const copyLaunchCodeBtn = document.getElementById('copy-launch-code');
+        const launchShopLink = document.getElementById('launch-popup-shop');
+
+        function openLaunchPopup() {
+            if (!launchPopup) return;
+            const modalAlreadyOpen = (tosModal && tosModal.classList.contains('active-modal')) ||
+                                     (privacyModal && privacyModal.classList.contains('active-modal')) ||
+                                     (cartDrawer && cartDrawer.classList.contains('open')) ||
+                                     (favDrawer && favDrawer.classList.contains('open'));
+            if (modalAlreadyOpen) return;
+            launchPopup.classList.add('show');
+            sessionStorage.setItem('mm_launch_popup_seen', '1');
+        }
+
+        function closeLaunchPopup() {
+            if (!launchPopup) return;
+            launchPopup.classList.remove('show');
+            sessionStorage.setItem('mm_launch_popup_seen', '1');
+        }
+
+        if (launchPopup && !sessionStorage.getItem('mm_launch_popup_seen')) {
+            setTimeout(openLaunchPopup, 2500);
+        }
+
+        if (closeLaunchBtn) closeLaunchBtn.addEventListener('click', closeLaunchPopup);
+        if (dismissLaunchBtn) dismissLaunchBtn.addEventListener('click', closeLaunchPopup);
+        if (launchShopLink) launchShopLink.addEventListener('click', () => sessionStorage.setItem('mm_launch_popup_seen', '1'));
+        if (launchPopup) {
+            launchPopup.addEventListener('click', (e) => {
+                if (e.target === launchPopup) closeLaunchPopup();
+            });
+        }
+
+        if (copyLaunchCodeBtn) {
+            copyLaunchCodeBtn.addEventListener('click', async () => {
+                const code = 'FIRSTBITE';
+                try {
+                    await navigator.clipboard.writeText(code);
+                } catch (_) {
+                    const tmp = document.createElement('input');
+                    tmp.value = code;
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tmp);
+                }
+                copyLaunchCodeBtn.textContent = 'Copied ✓';
+                copyLaunchCodeBtn.classList.add('copied');
+                setTimeout(() => {
+                    copyLaunchCodeBtn.textContent = 'Copy Code';
+                    copyLaunchCodeBtn.classList.remove('copied');
+                }, 2000);
+            });
+        }
 
         // Rendering & Swipe Logic
         const cartItemsContainer = document.getElementById('cart-items-container');

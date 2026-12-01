@@ -210,8 +210,8 @@ app.post('/create-checkout-session', async (req, res) => {
             };
         });
 
-        const standardShippingCost = cartTotalInCents >= 12000 ? 0 : 500;
-        const standardShippingName = cartTotalInCents >= 12000 ? 'Free Standard Delivery (Orders $120 & above)' : 'Standard Delivery';
+        const standardShippingCost = cartTotalInCents >= 10000 ? 0 : 500;
+        const standardShippingName = cartTotalInCents >= 10000 ? 'Free Standard Delivery (Orders $100 & above)' : 'Standard Delivery';
 
         const session = await stripe.checkout.sessions.create({
             mode: 'payment',

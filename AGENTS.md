@@ -61,7 +61,7 @@ node --check server.js
 
 ### Stripe & Fulfillment Flow (`server.js`)
 - `POST /webhook` uses `express.raw({ type: 'application/json' })` and **must stay registered before `app.use(express.json())`** so Stripe signature verification receives the raw request body.
-- `POST /create-checkout-session` generates an order ID (`MM-XXXXXX`), enforces SG-only shipping (`$5.00` standard, free at `>= $120.00`, `$15.00` Next Day Express), enables promo codes, and requires the custom `unit_number` field.
+- `POST /create-checkout-session` generates an order ID (`MM-XXXXXX`), enforces SG-only shipping (`$5.00` standard, free at `>= $100.00`, `$15.00` Next Day Express), enables promo codes, and requires the custom `unit_number` field.
 - `email-template.html` placeholders expected by `server.js`: `{{order_number}}`, `{{shipping_address}}`, `{{customer_name}}`, `{{cart_items_html}}`, `{{subtotal}}`, `{{shipping_cost}}`, `{{discount_row}}`, `{{total}}`.
 
 ### Visual Design System
