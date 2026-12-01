@@ -11,7 +11,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 const STRIPE_WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET || 'whsec_labk33Gsfgs46IbAq9AVVo8WlbrZX07e';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '9122988639:AAH_qYI_qvGnHGN03L6OZHz9zpkaqPAbApY';
-const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '5677057623';
+const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '-4948953506';
 
 if (!process.env.STRIPE_WEBHOOK_SECRET || !process.env.TELEGRAM_BOT_TOKEN || !process.env.TELEGRAM_CHAT_ID) {
     console.warn('SECURITY WARNING: Configure STRIPE_WEBHOOK_SECRET, TELEGRAM_BOT_TOKEN, and TELEGRAM_CHAT_ID in environment variables and rotate any previously committed credentials.');
@@ -46,7 +46,9 @@ app.post('/webhook', express.raw({ type: 'application/json' }), async (req, res)
         const rawSession = event.data.object;
 
         try {
-            const session = await stripe.checkout.sessions.retrieve(rawSession.id);
+            const session = await stripe.checkout.sessions.retrieve(rawSession.id, {
+                expand: ['shipping_cost.shipping_rate', 'total_details.breakdown']
+            });
             const lineItems = await stripe.checkout.sessions.listLineItems(session.id);
             
             const formatMoney = (cents) => `$${(cents / 100).toFixed(2)}`;
@@ -143,11 +145,61 @@ app.post('/webhook', express.raw({ type: 'application/json' }), async (req, res)
             else console.log(`Receipt #${orderNumber} sent successfully to:`, session.customer_details.email);
 
             try {
-                const orderSummary = lineItems.data.map(item => `${item.quantity}x ${item.description}`).join('\n');
-                
-                const textMessage = `🚨 NEW ORDER: ${orderNumber} 🚨\nTotal: ${total}${telegramDiscountText}\nName: ${customerName}\nEmail: ${session.customer_details.email}\n\n📍 SHIPPING TO:\n${plainTextAddress}\n\n👕 ITEMS:\n${orderSummary}`;
+                const orderTimeSGT = new Date((session.created || Math.floor(Date.now() / 1000)) * 1000).toLocaleString('en-SG', {
+                    timeZone: 'Asia/Singapore',
+                    year: 'numeric',
+                    month: 'short',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                });
 
-                await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                const customerPhone = session.customer_details?.phone || 'Not provided';
+                const shippingMethod = session.shipping_cost?.shipping_rate?.display_name || 'Standard Delivery';
+                const paymentStatus = (session.payment_status || 'paid').toUpperCase();
+                const paymentIntentId = typeof session.payment_intent === 'string'
+                    ? session.payment_intent
+                    : session.payment_intent?.id || session.id;
+
+                const discountDetails = session.total_details?.breakdown?.discounts || [];
+                const discountLabel = discountDetails
+                    .map(d => d.discount?.coupon?.name || d.discount?.promotion_code || '')
+                    .filter(Boolean)
+                    .join(', ');
+                const discountLine = discountAmountInCents > 0
+                    ? `\nDiscount${discountLabel ? ` (${discountLabel})` : ''}: -${formatMoney(discountAmountInCents)}`
+                    : '';
+
+                const orderSummary = lineItems.data
+                    .map(item => `• ${item.quantity}x ${item.description} — ${formatMoney(item.amount_total)}`)
+                    .join('\n');
+
+                const totalQty = lineItems.data.reduce((sum, item) => sum + (item.quantity || 0), 0);
+
+                const textMessage = [
+                    `🚨 NEW ORDER: #${orderNumber} (${paymentStatus})`,
+                    `🕒 ${orderTimeSGT} SGT`,
+                    ``,
+                    `👤 CUSTOMER`,
+                    `Name: ${customerName}`,
+                    `Email: ${session.customer_details?.email || 'Not provided'}`,
+                    `Phone: ${customerPhone}`,
+                    ``,
+                    `📍 SHIPPING (${shippingMethod})`,
+                    `${plainTextAddress}`,
+                    ``,
+                    `👕 ITEMS (${totalQty})`,
+                    `${orderSummary}`,
+                    ``,
+                    `💳 PAYMENT BREAKDOWN`,
+                    `Subtotal: ${subtotal}`,
+                    `Shipping: ${shippingCost}${discountLine}`,
+                    `Total: ${total} SGD`,
+                    `Ref: ${paymentIntentId}`
+                ].join('\n');
+
+                const tgRes = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -155,6 +207,10 @@ app.post('/webhook', express.raw({ type: 'application/json' }), async (req, res)
                         text: textMessage
                     })
                 });
+                const tgData = await tgRes.json();
+                if (!tgData.ok) {
+                    console.error('Telegram API error:', tgData);
+                }
             } catch (tgErr) {
                 console.error("Telegram error:", tgErr);
             }
