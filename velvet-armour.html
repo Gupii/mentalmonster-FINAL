@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Monster | Velvet Armour Collection</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="https://res.cloudinary.com/bqio04wg/image/upload/c_pad,w_192,h_192,b_rgb:160407/v1792999234/57.png">
+    <link rel="apple-touch-icon" href="https://res.cloudinary.com/bqio04wg/image/upload/c_pad,w_192,h_192,b_rgb:160407/v1792999234/57.png">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Collection Page Header */
+        .collection-header {
+            text-align: center;
+            margin: 2rem auto 3rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .collection-kicker {
+            display: inline-block;
+            font-family: var(--font-ui);
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            color: var(--gold-accent);
+            opacity: 0.9;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .collection-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4.2vw, 3.2rem);
+            font-weight: 400;
+            letter-spacing: 0.12em;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        /* Two Square Product Tiles */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.75rem;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+
+        .product-square-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            aspect-ratio: 1 / 1;
+            border: 1px solid var(--card-border);
+            overflow: hidden;
+            background-color: #0b0304;
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        .product-square-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+            transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.4s ease;
+        }
+
+        .product-square-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(11, 3, 4, 0.9) 0%,
+                rgba(11, 3, 4, 0.42) 40%,
+                rgba(11, 3, 4, 0.08) 75%,
+                rgba(11, 3, 4, 0) 100%
+            );
+            z-index: 1;
+            transition: opacity 0.35s ease;
+        }
+
+        .product-square-card:hover {
+            opacity: 1;
+        }
+
+        .product-square-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .product-square-card .card-content.bottom-aligned {
+            padding: 0 1.25rem 2.25rem;
+        }
+
+        .product-square-title {
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem, 3vw, 2.55rem);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+        }
+
+        .product-square-price {
+            font-family: var(--font-ui);
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            color: var(--gold-accent);
+            margin-top: 0.25rem;
+            opacity: 0.95;
+        }
+
+        /* Legal Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: rgba(11, 3, 4, 0.85);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal.active-modal {
+            display: flex !important;
+        }
+
+        .modal .modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 680px;
+            max-height: 82vh;
+            overflow-y: auto;
+            background-color: #120305;
+            border: 1px solid rgba(234, 221, 211, 0.22);
+            border-radius: 4px;
+            padding: 36px 32px;
+            color: #eaddd3;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            box-sizing: border-box;
+            text-align: left;
+        }
+
+        .modal .modal-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.45rem;
+            letter-spacing: 0.1em;
+            color: #f2e2c4;
+            margin: 0 28px 6px 0;
+            text-transform: uppercase;
+        }
+
+        .modal .modal-content .legal-updated {
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.55;
+            margin: 0 0 22px;
+        }
+
+        .modal .modal-content h3 {
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #f2e2c4;
+            margin: 20px 0 6px;
+        }
+
+        .modal .modal-content p {
+            font-size: 0.86rem;
+            opacity: 0.85;
+            margin: 0 0 12px;
+        }
+
+        .modal .modal-content a {
+            color: #f2e2c4;
+            text-decoration: underline;
+        }
+
+        .modal .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 22px;
+            font-size: 1.9rem;
+            line-height: 1;
+            color: #eaddd3;
+            cursor: pointer;
+            opacity: 0.75;
+            transition: opacity 0.2s ease;
+        }
+
+        .modal .close-btn:hover {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .collection-header {
+                margin: 1.25rem auto 1.75rem;
+            }
+
+            .collection-kicker {
+                font-size: 0.55rem;
+                letter-spacing: 3px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.65rem;
+            }
+
+            .product-square-card .card-content.bottom-aligned {
+                padding: 0 0.5rem 1rem;
+            }
+
+            .product-square-title {
+                font-size: clamp(0.95rem, 4vw, 1.3rem);
+                letter-spacing: 0.06em;
+            }
+
+            .product-square-price {
+                font-size: 0.62rem;
+                letter-spacing: 1.5px;
+            }
+
+            .modal .modal-content {
+                padding: 28px 20px;
+                max-height: 85vh;
+            }
+        }
+    </style>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <svg width="0" height="0" style="position: absolute; pointer-events: none;">
+        <filter id="crisp-lace">
+            <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="0 -1 0 -1 5 -1 0 -1 0"/>
+        </filter>
+    </svg>
+
+    <div class="lace-frame" aria-hidden="true">
+        <div class="lace-edge lace-left"></div>
+        <div class="lace-edge lace-right"></div>
+    </div>
+
+    <div class="page-wrapper">
+
+        <header>
+            <nav class="nav-left">
+                <a href="index.html">SHOP</a>
+                <a href="index.html">COLLECTIONS</a>
+                <a href="index.html">ABOUT</a>
+            </nav>
+            <div class="logo-container">
+                <a href="index.html"><img src="https://res.cloudinary.com/bqio04wg/image/upload/v1792925301/logo_website_nbg.png" alt="Mental Monster Logo"></a>
+            </div>
+            <nav class="nav-right">
+                <a href="#" aria-label="Favourites" class="cart-icon-wrapper" id="open-favs">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="cart-badge fav-badge" id="header-fav-badge">0</span>
+                </a>
+                <a href="#" aria-label="Account"><i class="fa-regular fa-user"></i></a>
+                <a href="#" aria-label="Bag" class="cart-icon-wrapper" id="open-cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="collection-header">
+                <span class="collection-kicker">COLLECTION</span>
+                <h1 class="collection-title">VELVET ARMOUR</h1>
+                <div class="diamond-divider-container">
+                    <div class="line-left"></div>
+                    <div class="diamond">♦</div>
+                    <div class="line-right"></div>
+                </div>
+            </section>
+
+            <section class="products-grid" aria-label="Velvet Armour Products">
+                <a href="product-01.html" class="product-square-card">
+                    <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/864D00EB-0223-4984-97EB-7200BFBFBA6F.jpg" alt="Duality Sports Bra">
+                    <div class="card-content bottom-aligned shadow-text">
+                        <h2 class="product-square-title">DUALITY</h2>
+                        <span class="card-subtitle">SPORTS BRA</span>
+                        <span class="product-square-price">$40.00 SGD</span>
+                        <div class="diamond-divider-container small">
+                            <div class="line-left"></div>
+                            <div class="diamond">♦</div>
+                            <div class="line-right"></div>
+                        </div>
+                        <span class="shop-link">SHOP NOW &rarr;</span>
+                    </div>
+                </a>
+
+                <a href="product-02.html" class="product-square-card">
+                    <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/E477E3D0-F3F7-4469-8BF2-665958838D12.jpg" alt="Cheeked Up Shorts">
+                    <div class="card-content bottom-aligned shadow-text">
+                        <h2 class="product-square-title">CHEEKED UP</h2>
+                        <span class="card-subtitle">SHORTS</span>
+                        <span class="product-square-price">$40.00 SGD</span>
+                        <div class="diamond-divider-container small">
+                            <div class="line-left"></div>
+                            <div class="diamond">♦</div>
+                            <div class="line-right"></div>
+                        </div>
+                        <span class="shop-link">SHOP NOW &rarr;</span>
+                    </div>
+                </a>
+            </section>
+
+            <div class="bottom-mark">
+                <div class="line"></div>
+                <div class="diamond">♦</div>
+                <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1792999234/57.png" alt="M Mark" class="mark-image">
+                <div class="diamond">♦</div>
+                <div class="line"></div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-inner">
+                <div class="footer-left">
+                    <p>&copy; 2026 mentalmonster. All rights reserved.</p>
+                    <p>mentalmonster Pte. Ltd.</p>
+                    <br>
+                    <p class="legal-links">
+                        <a href="#" id="open-tos">Terms of Service</a> |
+                        <a href="#" id="open-privacy">Privacy Policy</a>
+                    </p>
+                </div>
+                <div class="footer-right">
+                    <h4 class="connect-heading">Connect with us</h4>
+                    <p>email: <a href="mailto:inquiries@mentalmonster.com">inquiries@mentalmonster.com</a></p>
+                    <p>number: +65 8686 5419</p>
+                    <p>socials: <a href="https://www.tiktok.com/@mentalmonster.sg" target="_blank">tiktok</a> | <a href="https://www.instagram.com/mentalmonster.sg/?hl=en" target="_blank">instagram</a></p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Cream Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>YOUR BAG</h2>
+            <button type="button" id="close-cart">&times;</button>
+        </div>
+        <div id="cart-items-container" class="cart-items">
+            <p class="empty-cart-msg">Your bag is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row" id="cart-total-row" style="display:none; display: flex; justify-content: space-between; margin-bottom: 1rem; font-weight: 600; font-size: 1.2rem;">
+                <span>SUBTOTAL:</span>
+                <span id="cart-total-price">$0.00 SGD</span>
+            </div>
+            <button type="button" class="checkout-btn">CHECKOUT</button>
+        </div>
+    </div>
+
+    <!-- Cream Favourites Drawer -->
+    <div class="cart-overlay" id="fav-overlay"></div>
+    <div class="cart-drawer" id="fav-drawer">
+        <div class="cart-header">
+            <h2>FAVOURITES</h2>
+            <button type="button" id="close-favs">&times;</button>
+        </div>
+        <div id="fav-items-container" class="cart-items">
+            <p class="empty-cart-msg">Your favourites list is empty.</p>
+        </div>
+    </div>
+
+    <!-- Legal Modals (data-nosnippet prevents Google from pulling legal text into search summaries) -->
+    <div id="tos-modal" class="modal" data-nosnippet>
+        <div class="modal-content">
+            <span class="close-btn" aria-label="Close Terms of Service">&times;</span>
+            <h2>Terms of Service</h2>
+            <p class="legal-updated">Effective Date: November 2026</p>
+
+            <p>Welcome to <strong>mentalmonster</strong> (operated by mentalmonster Pte. Ltd., Singapore). By accessing mentalmonster.shop and placing an order for our fitness apparel, you agree to be bound by the following Terms of Service.</p>
+
+            <h3>1. Products &amp; Pricing</h3>
+            <p>All prices listed on mentalmonster.shop are in Singapore Dollars (SGD). We strive to display product colours, sizing, and imagery as accurately as possible, though slight variations may occur depending on your screen settings. All items are subject to availability, and we reserve the right to update pricing or discontinue items at any time.</p>
+
+            <h3>2. Orders &amp; Payment</h3>
+            <p>Payments are securely processed through Stripe. An order is confirmed once payment clears and you receive an automated order confirmation email with your unique Order ID. Promotional codes must be applied at checkout and cannot be retroactively added after an order is completed.</p>
+
+            <h3>3. Shipping &amp; Delivery (Singapore)</h3>
+            <p>We currently ship within Singapore. Standard Delivery takes an estimated 3–5 business days ($5.00 SGD, or complimentary for orders of $120.00 SGD and above), and Next Day Express Delivery takes 1 business day ($15.00 SGD). Please ensure your shipping address, postal code, and unit number are accurate at checkout. If you need to update your shipping details before dispatch, contact us immediately.</p>
+
+            <h3>4. Exchanges, Returns &amp; Defective Items</h3>
+            <p>Due to hygiene reasons for activewear and sports bras, all sales are generally final unless an item arrives damaged, defective, or incorrect. If you receive a faulty or wrong item, please reach out within 7 days of delivery with your Order ID and clear photos of the unworn garment with tags intact so we can arrange an exchange or resolution.</p>
+
+            <h3>5. Intellectual Property</h3>
+            <p>All logos, brand assets, product photography, graphics, and copy on mentalmonster.shop belong exclusively to mentalmonster Pte. Ltd. and may not be copied, reproduced, or used commercially without written permission.</p>
+
+            <h3>6. Governing Law &amp; Contact</h3>
+            <p>These Terms are governed by the laws of the Republic of Singapore. For order inquiries or shipping updates, email us at <a href="mailto:mentalmonster00@gmail.com">mentalmonster00@gmail.com</a> or <a href="mailto:inquiries@mentalmonster.com">inquiries@mentalmonster.com</a>, or WhatsApp/call <a href="tel:+6591128186">+65 9112 8186</a>.</p>
+        </div>
+    </div>
+
+    <div id="privacy-modal" class="modal" data-nosnippet>
+        <div class="modal-content">
+            <span class="close-btn" aria-label="Close Privacy Policy">&times;</span>
+            <h2>Privacy Policy</h2>
+            <p class="legal-updated">Effective Date: November 2026</p>
+
+            <p><strong>mentalmonster Pte. Ltd.</strong> respects your privacy and is committed to protecting your personal data in accordance with Singapore's Personal Data Protection Act 2012 (PDPA).</p>
+
+            <h3>1. Information We Collect</h3>
+            <p>When you place an order through our checkout, we collect the information necessary to process and deliver your purchase: your full name, email address, phone number, and Singapore shipping address (including postal code and unit number). On our website itself, your shopping bag and favourites list are stored locally in your browser's local storage for your convenience.</p>
+
+            <h3>2. Payment Security</h3>
+            <p>All card and digital wallet transactions are handled directly by <strong>Stripe</strong>. mentalmonster never sees, collects, or stores your full credit/debit card numbers or banking credentials on our servers.</p>
+
+            <h3>3. How We Use Your Data</h3>
+            <p>We use your personal information strictly to process and fulfill your orders, send automated order confirmation emails (via Resend), coordinate courier delivery, and assist you with customer support or shipping change requests. We do not sell, rent, or trade your personal data to third-party marketers.</p>
+
+            <h3>4. Third-Party Service Providers</h3>
+            <p>To operate our store reliably, necessary order details are shared only with essential infrastructure partners—including Stripe (payment processing), Resend (transactional receipt emails), and local delivery couriers—solely for completing your order.</p>
+
+            <h3>5. Data Retention &amp; Your Rights</h3>
+            <p>We retain order records only as long as required for fulfillment, accounting, and legal compliance in Singapore. Under the PDPA, you may request access to, correction of, or deletion of your personal data at any time by contacting us at <a href="mailto:mentalmonster00@gmail.com">mentalmonster00@gmail.com</a> or <a href="tel:+6591128186">+65 9112 8186</a>.</p>
+        </div>
+    </div>
+
+    <script>
+        // Shared Memory (LocalStorage)
+        let cart = JSON.parse(localStorage.getItem('mm_cart')) || [];
+        let favs = JSON.parse(localStorage.getItem('mm_favs')) || [];
+        const headerFavBadge = document.getElementById('header-fav-badge');
+        const cartBadge = document.getElementById('cart-badge');
+
+        function getProductUrl(item) {
+            if (item.url) return item.url;
+            if (item.id === 'cheeked-up-shorts' || item.name === 'Cheeked Up Shorts') return 'product-02.html';
+            return 'product-01.html';
+        }
+
+        function saveData() {
+            localStorage.setItem('mm_cart', JSON.stringify(cart));
+            localStorage.setItem('mm_favs', JSON.stringify(favs));
+            updateBadges();
+        }
+
+        function updateBadges() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            if (totalItems > 0) {
+                cartBadge.textContent = totalItems;
+                cartBadge.classList.add('active');
+            } else {
+                cartBadge.classList.remove('active');
+            }
+
+            if (favs.length > 0) {
+                headerFavBadge.textContent = favs.length;
+                headerFavBadge.classList.add('active');
+            } else {
+                headerFavBadge.classList.remove('active');
+            }
+        }
+
+        // Drawer Controls
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const openCartBtn = document.getElementById('open-cart');
+        const closeCartBtn = document.getElementById('close-cart');
+
+        const favDrawer = document.getElementById('fav-drawer');
+        const favOverlay = document.getElementById('fav-overlay');
+        const openFavBtn = document.getElementById('open-favs');
+        const closeFavBtn = document.getElementById('close-favs');
+
+        function toggleCart() { cartDrawer.classList.toggle('open'); cartOverlay.classList.toggle('show'); renderCart(); }
+        function toggleFavs() { favDrawer.classList.toggle('open'); favOverlay.classList.toggle('show'); renderFavs(); }
+
+        openCartBtn.addEventListener('click', (e) => { e.preventDefault(); toggleCart(); });
+        closeCartBtn.addEventListener('click', toggleCart);
+        cartOverlay.addEventListener('click', toggleCart);
+
+        openFavBtn.addEventListener('click', (e) => { e.preventDefault(); toggleFavs(); });
+        closeFavBtn.addEventListener('click', toggleFavs);
+        favOverlay.addEventListener('click', toggleFavs);
+
+        // Terms of Service & Privacy Policy Modals
+        const tosModal = document.getElementById('tos-modal');
+        const privacyModal = document.getElementById('privacy-modal');
+        const openTosBtn = document.getElementById('open-tos');
+        const openPrivacyBtn = document.getElementById('open-privacy');
+        const modalCloseBtns = document.querySelectorAll('.modal .close-btn');
+
+        function openModal(modal) {
+            if (!modal) return;
+            modal.classList.add('active-modal');
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAllModals() {
+            [tosModal, privacyModal].forEach(modal => {
+                if (modal) {
+                    modal.classList.remove('active-modal');
+                    modal.style.display = 'none';
+                }
+            });
+            document.body.style.overflow = '';
+        }
+
+        if (openTosBtn) {
+            openTosBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal(tosModal);
+            });
+        }
+
+        if (openPrivacyBtn) {
+            openPrivacyBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal(privacyModal);
+            });
+        }
+
+        modalCloseBtns.forEach(btn => {
+            btn.addEventListener('click', closeAllModals);
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === tosModal || e.target === privacyModal) {
+                closeAllModals();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeAllModals();
+        });
+
+        // Rendering & Swipe Logic
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartTotalRow = document.getElementById('cart-total-row');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+        const favItemsContainer = document.getElementById('fav-items-container');
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            saveData();
+            renderCart();
+        }
+
+        function removeFavItem(id) {
+            favs = favs.filter(item => item.id !== id);
+            saveData();
+            renderFavs();
+        }
+
+        function updateCartQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                removeCartItem(index);
+            } else {
+                saveData();
+                renderCart();
+            }
+        }
+
+        function renderCart() {
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="empty-cart-msg">Your bag is empty.</p>';
+                cartTotalRow.style.display = 'none';
+                return;
+            }
+            let totalSum = 0;
+            cartItemsContainer.innerHTML = cart.map((item, index) => {
+                totalSum += (item.price * item.qty);
+                const productUrl = getProductUrl(item);
+                return `
+                <div class="cart-item-wrapper">
+                    <div class="cart-item">
+                        <div class="cart-item-img"><img src="${item.img}" alt="${item.name}"></div>
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p class="cart-variant">Size: <strong>${item.size}</strong> | Colour: <strong>${item.color}</strong></p>
+
+                            <div class="cart-qty-editor">
+                                <button type="button" class="qty-edit-btn" onclick="updateCartQty(${index}, -1)"><i class="fa-solid fa-minus"></i></button>
+                                <span class="qty-edit-val">${item.qty}</span>
+                                <button type="button" class="qty-edit-btn" onclick="updateCartQty(${index}, 1)"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+
+                            <p class="cart-price">$${(item.price * item.qty).toFixed(2)} SGD</p>
+                            <a href="${productUrl}" class="go-to-product-link">Go to product &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="cart-item-action">
+                        <button type="button" class="remove-btn" onclick="removeCartItem(${index})"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `}).join('');
+            cartTotalRow.style.display = 'flex';
+            cartTotalPrice.textContent = '$' + totalSum.toFixed(2) + ' SGD';
+            initSwipeables();
+        }
+
+        function renderFavs() {
+            if (favs.length === 0) {
+                favItemsContainer.innerHTML = '<p class="empty-cart-msg">Your favourites list is empty.</p>';
+                return;
+            }
+            favItemsContainer.innerHTML = favs.map(item => `
+                <div class="cart-item-wrapper">
+                    <a href="${getProductUrl(item)}" class="cart-item fav-link">
+                        <div class="cart-item-img"><img src="${item.img}" alt="${item.name}"></div>
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p class="cart-price">${item.price}</p>
+                            <p class="click-to-view">Click to view listing &rarr;</p>
+                        </div>
+                    </a>
+                    <div class="cart-item-action">
+                        <button type="button" class="remove-btn" onclick="removeFavItem('${item.id}')"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+            initSwipeables();
+        }
+
+        function initSwipeables() {
+            const wrappers = document.querySelectorAll('.cart-item-wrapper');
+            wrappers.forEach(wrapper => {
+                const action = wrapper.querySelector('.cart-item-action');
+                if (!action) return;
+                let startX = 0;
+                wrapper.addEventListener('touchstart', e => {
+                    startX = e.touches[0].clientX;
+                    action.style.transition = 'none';
+                }, {passive: true});
+                wrapper.addEventListener('touchmove', e => {
+                    let currentX = e.touches[0].clientX;
+                    let diff = startX - currentX;
+                    if (diff > 0 && diff <= 80) { action.style.transform = `translateX(-${diff}px)`; }
+                }, {passive: true});
+                wrapper.addEventListener('touchend', e => {
+                    action.style.transition = 'transform 0.3s ease';
+                    let diff = startX - e.changedTouches[0].clientX;
+                    if (diff > 40) action.style.transform = `translateX(-80px)`;
+                    else action.style.transform = `translateX(0)`;
+                });
+            });
+        }
+
+        // Init on load
+        updateBadges();
+
+        // Stripe Checkout Integration with 15s Disclaimer
+        const checkoutBtns = document.querySelectorAll('.checkout-btn');
+        checkoutBtns.forEach(btn => {
+            btn.addEventListener('click', async () => {
+                if (cart.length === 0) return;
+
+                btn.innerHTML = 'PROCESSING...';
+
+                const processingTimer = setTimeout(() => {
+                    btn.innerHTML = 'PROCESSING...<br><span style="font-size: 0.65rem; opacity: 0.8; font-weight: 400; text-transform: lowercase; letter-spacing: 1px;">(give us a while, this usually takes around 15 seconds!)</span>';
+                }, 3000);
+
+                try {
+                    const response = await fetch('https://mentalmonster-backend.onrender.com/create-checkout-session', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ cart: cart })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.url) {
+                        window.location.href = data.url;
+                    } else {
+                        clearTimeout(processingTimer);
+                        console.error('Stripe Error:', data.error);
+                        btn.innerHTML = 'CHECKOUT FAILED';
+                    }
+                } catch (e) {
+                    clearTimeout(processingTimer);
+                    console.error('Network Error:', e);
+                    btn.innerHTML = 'SERVER ERROR';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

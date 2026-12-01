@@ -211,7 +211,7 @@
                     </div>
                 </div>
 
-                <a href="product-01.html" class="card velvet-card">
+                <a href="velvet-armour.html" class="card velvet-card">
                     <div class="card-content bottom-aligned shadow-text">
                         <h2 class="clean-card-title" style="margin-bottom: 0;">VELVET ARMOUR</h2>
                         <span class="card-subtitle">COLLECTION</span>
@@ -474,6 +474,12 @@
             }
         }
 
+        function getProductUrl(item) {
+            if (item.url) return item.url;
+            if (item.id === 'cheeked-up-shorts' || item.name === 'Cheeked Up Shorts') return 'product-02.html';
+            return 'product-01.html';
+        }
+
         function renderCart() {
             if (cart.length === 0) {
                 cartItemsContainer.innerHTML = '<p class="empty-cart-msg">Your bag is empty.</p>';
@@ -483,6 +489,7 @@
             let totalSum = 0;
             cartItemsContainer.innerHTML = cart.map((item, index) => {
                 totalSum += (item.price * item.qty);
+                const productUrl = getProductUrl(item);
                 return `
                 <div class="cart-item-wrapper">
                     <div class="cart-item">
@@ -498,7 +505,7 @@
                             </div>
 
                             <p class="cart-price">$${(item.price * item.qty).toFixed(2)} SGD</p>
-                            <a href="product-01.html" class="go-to-product-link">Go to product &rarr;</a>
+                            <a href="${productUrl}" class="go-to-product-link">Go to product &rarr;</a>
                         </div>
                     </div>
                     <!-- Overlapping Trash Overlay -->
@@ -519,7 +526,7 @@
             }
             favItemsContainer.innerHTML = favs.map(item => `
                 <div class="cart-item-wrapper">
-                    <a href="product-01.html" class="cart-item fav-link">
+                    <a href="${getProductUrl(item)}" class="cart-item fav-link">
                         <div class="cart-item-img"><img src="${item.img}" alt="${item.name}"></div>
                         <div class="cart-item-info">
                             <h4>${item.name}</h4>

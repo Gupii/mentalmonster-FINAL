@@ -433,7 +433,7 @@
                 
                 <!-- Product Info -->
                 <div class="product-details">
-                    <div class="breadcrumb"><span>VELVET ARMOUR COLLECTION</span></div>
+                    <div class="breadcrumb"><a href="velvet-armour.html">VELVET ARMOUR COLLECTION</a></div>
                     
                     <h1 class="product-title-clean">Duality</h1>
                     <h2 class="product-subtitle-clean">SPORTS BRA</h2>
@@ -734,7 +734,8 @@
                         id: 'duality-bra',
                         name: 'Duality Sports Bra',
                         price: '$40.00 SGD',
-                        img: 'https://res.cloudinary.com/bqio04wg/image/upload/v1793001294/photo_2026-10-26_15-52-31-removebg-preview.png' 
+                        img: 'https://res.cloudinary.com/bqio04wg/image/upload/v1793001294/photo_2026-10-26_15-52-31-removebg-preview.png',
+                        url: 'product-01.html'
                     });
                 } else {
                     favBtn.classList.remove('active-fav');
@@ -976,7 +977,7 @@
             if (existingIndex > -1) {
                 cart[existingIndex].qty += currentQty;
             } else {
-                cart.push({ name: 'Duality Sports Bra', price: 40.00, size: selectedSize, color: selectedColor, qty: currentQty, img: activeSwatchSrc });
+                cart.push({ name: 'Duality Sports Bra', price: 40.00, size: selectedSize, color: selectedColor, qty: currentQty, img: activeSwatchSrc, url: 'product-01.html' });
             }
 
             saveData();
@@ -1101,6 +1102,12 @@
             }
         }
 
+        function getProductUrl(item) {
+            if (item.url) return item.url;
+            if (item.id === 'cheeked-up-shorts' || item.name === 'Cheeked Up Shorts') return 'product-02.html';
+            return 'product-01.html';
+        }
+
         function renderCart() {
             if (cart.length === 0) {
                 cartItemsContainer.innerHTML = '<p class="empty-cart-msg">Your bag is empty.</p>';
@@ -1110,6 +1117,7 @@
             let totalSum = 0;
             cartItemsContainer.innerHTML = cart.map((item, index) => {
                 totalSum += (item.price * item.qty);
+                const productUrl = getProductUrl(item);
                 return `
                 <div class="cart-item-wrapper">
                     <div class="cart-item">
@@ -1125,7 +1133,7 @@
                             </div>
 
                             <p class="cart-price">$${(item.price * item.qty).toFixed(2)} SGD</p>
-                            <a href="product-01.html" class="go-to-product-link">Go to product &rarr;</a>
+                            <a href="${productUrl}" class="go-to-product-link">Go to product &rarr;</a>
                         </div>
                     </div>
                     <div class="cart-item-action">
@@ -1145,7 +1153,7 @@
             }
             favItemsContainer.innerHTML = favs.map(item => `
                 <div class="cart-item-wrapper">
-                    <a href="product-01.html" class="cart-item fav-link">
+                    <a href="${getProductUrl(item)}" class="cart-item fav-link">
                         <div class="cart-item-img"><img src="${item.img}" alt="${item.name}"></div>
                         <div class="cart-item-info">
                             <h4>${item.name}</h4>

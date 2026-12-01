@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Monster | Cheeked Up Shorts</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="https://res.cloudinary.com/bqio04wg/image/upload/c_pad,w_192,h_192,b_rgb:160407/v1792999234/57.png">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Product Gallery Colourway Slider */
+        .product-gallery {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .listing-image-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            max-height: 620px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-fav-btn {
+            z-index: 25 !important;
+        }
+
+        .gallery-slider-viewport {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+            transition: opacity 0.45s ease;
+            touch-action: pan-y;
+        }
+
+        .gallery-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            will-change: transform;
+        }
+
+        .gallery-slide {
+            min-width: 100%;
+            width: 100%;
+            height: 100%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .gallery-slide img.slide-cutout {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: 100% !important;
+            max-height: 100% !important;
+            object-fit: contain !important;
+            display: block;
+            user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        .gallery-slide img.slide-photo {
+            max-width: 100% !important;
+            max-height: 100% !important;
+            width: auto !important;
+            height: auto !important;
+            object-fit: contain !important;
+            border-radius: 6px;
+            display: block;
+            user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        .gallery-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 20;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(234, 221, 211, 0.28);
+            background: rgba(18, 3, 5, 0.65);
+            backdrop-filter: blur(4px);
+            color: #f2e2c4;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .gallery-nav-btn.visible {
+            opacity: 0.9;
+            pointer-events: auto;
+        }
+
+        .gallery-nav-btn.visible:hover {
+            background: rgba(18, 3, 5, 0.92);
+            opacity: 1;
+        }
+
+        .gallery-nav-btn.visible.disabled {
+            opacity: 0.28;
+            cursor: default;
+        }
+
+        .gallery-nav-btn.prev {
+            left: 12px;
+        }
+
+        .gallery-nav-btn.next {
+            right: 12px;
+        }
+
+        .gallery-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 14px;
+            min-height: 18px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-dots.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .gallery-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            border: none;
+            padding: 0;
+            background: rgba(234, 221, 211, 0.32);
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .gallery-dot.active {
+            background: #f2e2c4;
+            transform: scale(1.3);
+        }
+
+        /* Transparent Native Size Chart */
+        .size-chart-section {
+            width: 100%;
+            max-width: 960px;
+            margin: 56px auto 40px;
+            padding: 0 20px;
+            box-sizing: border-box;
+            background: transparent;
+        }
+
+        .size-chart-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            background: transparent;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+        }
+
+        .size-chart-table thead tr {
+            background-color: rgba(234, 221, 211, 0.36);
+        }
+
+        .size-chart-table th {
+            padding: 20px 10px;
+            font-size: clamp(0.8rem, 1.5vw, 1.05rem);
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: #160407;
+            text-transform: uppercase;
+            border: none;
+        }
+
+        .size-chart-table tbody tr {
+            background: transparent;
+            border-bottom: 1px solid rgba(234, 221, 211, 0.28);
+        }
+
+        .size-chart-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .size-chart-table td {
+            padding: 22px 10px;
+            font-size: clamp(0.9rem, 1.7vw, 1.15rem);
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            color: rgba(234, 221, 211, 0.72);
+        }
+
+        /* Legal Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: rgba(11, 3, 4, 0.85);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal.active-modal {
+            display: flex !important;
+        }
+
+        .modal .modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 680px;
+            max-height: 82vh;
+            overflow-y: auto;
+            background-color: #120305;
+            border: 1px solid rgba(234, 221, 211, 0.22);
+            border-radius: 4px;
+            padding: 36px 32px;
+            color: #eaddd3;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            box-sizing: border-box;
+            text-align: left;
+        }
+
+        .modal .modal-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.45rem;
+            letter-spacing: 0.1em;
+            color: #f2e2c4;
+            margin: 0 28px 6px 0;
+            text-transform: uppercase;
+        }
+
+        .modal .modal-content .legal-updated {
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.55;
+            margin: 0 0 22px;
+        }
+
+        .modal .modal-content h3 {
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #f2e2c4;
+            margin: 20px 0 6px;
+        }
+
+        .modal .modal-content p {
+            font-size: 0.86rem;
+            opacity: 0.85;
+            margin: 0 0 12px;
+        }
+
+        .modal .modal-content a {
+            color: #f2e2c4;
+            text-decoration: underline;
+        }
+
+        .modal .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 22px;
+            font-size: 1.9rem;
+            line-height: 1;
+            color: #eaddd3;
+            cursor: pointer;
+            opacity: 0.75;
+            transition: opacity 0.2s ease;
+        }
+
+        .modal .close-btn:hover {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .product-gallery {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .listing-image-container {
+                width: 100%;
+                aspect-ratio: 4 / 5;
+                max-height: 68vh;
+            }
+
+            .gallery-nav-btn {
+                width: 34px;
+                height: 34px;
+                font-size: 0.82rem;
+            }
+
+            .gallery-nav-btn.prev {
+                left: 8px;
+            }
+
+            .gallery-nav-btn.next {
+                right: 8px;
+            }
+
+            .gallery-dots {
+                margin-top: 10px;
+                gap: 9px;
+            }
+
+            .gallery-dot {
+                width: 8px;
+                height: 8px;
+            }
+
+            .size-chart-section {
+                margin: 36px auto 28px;
+                padding: 0 12px;
+            }
+
+            .size-chart-table th {
+                padding: 14px 4px;
+                letter-spacing: 0.04em;
+            }
+
+            .size-chart-table td {
+                padding: 16px 4px;
+            }
+
+            .modal .modal-content {
+                padding: 28px 20px;
+                max-height: 85vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <svg width="0" height="0" style="position: absolute; pointer-events: none;">
+        <filter id="crisp-lace">
+            <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="0 -1 0 -1 5 -1 0 -1 0"/>
+        </filter>
+    </svg>
+
+    <div class="lace-frame" aria-hidden="true">
+        <div class="lace-edge lace-left"></div>
+        <div class="lace-edge lace-right"></div>
+    </div>
+
+    <div class="page-wrapper">
+
+        <header>
+            <nav class="nav-left">
+                <a href="index.html">SHOP</a>
+                <a href="index.html">COLLECTIONS</a>
+                <a href="index.html">ABOUT</a>
+            </nav>
+            <div class="logo-container">
+                <a href="index.html"><img src="https://res.cloudinary.com/bqio04wg/image/upload/v1792925301/logo_website_nbg.png" alt="Mental Monster Logo"></a>
+            </div>
+            <nav class="nav-right">
+                <a href="#" aria-label="Favourites" class="cart-icon-wrapper" id="open-favs">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="cart-badge fav-badge" id="header-fav-badge">0</span>
+                </a>
+                <a href="#" aria-label="Account"><i class="fa-regular fa-user"></i></a>
+                <a href="#" aria-label="Bag" class="cart-icon-wrapper" id="open-cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="product-section">
+                <!-- Product Gallery -->
+                <div class="product-gallery">
+                    <div class="listing-image-container">
+                        <!-- Crossfade Favourites Button -->
+                        <button type="button" class="image-fav-btn" id="image-fav-btn" aria-label="Add to favourites">
+                            <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1792933527/image-removebg-preview3.png" alt="Unliked" class="fav-icon-unliked">
+                            <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1792999233/56.png" alt="Liked" class="fav-icon-liked">
+                        </button>
+
+                        <!-- Slider Arrows (shown when a colourway has multiple images) -->
+                        <button type="button" class="gallery-nav-btn prev" id="gallery-prev" aria-label="Previous image">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button type="button" class="gallery-nav-btn next" id="gallery-next" aria-label="Next image">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                        <!-- Sliding Viewport -->
+                        <div class="gallery-slider-viewport" id="gallery-viewport">
+                            <div class="gallery-track" id="gallery-track">
+                                <div class="gallery-slide">
+                                    <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/E477E3D0-F3F7-4469-8BF2-665958838D12.jpg" alt="Cheeked Up Shorts" class="transparent-product-img slide-photo" id="main-product-image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination Dots -->
+                    <div class="gallery-dots" id="gallery-dots" aria-label="Product gallery pagination"></div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-details">
+                    <div class="breadcrumb"><a href="velvet-armour.html">VELVET ARMOUR COLLECTION</a></div>
+
+                    <h1 class="product-title-clean">Cheeked Up</h1>
+                    <h2 class="product-subtitle-clean">SHORTS</h2>
+
+                    <p class="price-clean">$40.00 SGD</p>
+
+                    <div class="variant-selector">
+                        <p class="variant-label">SIZE</p>
+                        <div class="sizes" id="size-options">
+                            <button type="button" class="size-btn">S</button>
+                            <button type="button" class="size-btn">M</button>
+                            <button type="button" class="size-btn">L</button>
+                            <button type="button" class="size-btn">XL</button>
+                        </div>
+                    </div>
+
+                    <div class="variant-selector">
+                        <p class="variant-label">COLOUR: <span id="color-label-display" style="color: var(--text-light); font-weight: 500;">DEEP GREY</span></p>
+                        <div class="colors-container" id="color-options">
+                            <div class="color-swatch round active" style="background-color: #6E6D75;" data-name="Deep Grey" data-image="https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/E477E3D0-F3F7-4469-8BF2-665958838D12.jpg"></div>
+                            <div class="color-swatch round" style="background-color: #9E1322;" data-name="Scarlett Red" data-image="https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/E477E3D0-F3F7-4469-8BF2-665958838D12.jpg"></div>
+                            <div class="color-swatch round" style="background-color: #4A2F38;" data-name="Espresso" data-image="https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/E477E3D0-F3F7-4469-8BF2-665958838D12.jpg"></div>
+                            <div class="color-swatch round" style="background-color: #141418;" data-name="Black" data-image="https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/E477E3D0-F3F7-4469-8BF2-665958838D12.jpg"></div>
+                            <div class="color-swatch round" style="background-color: #5E6B58;" data-name="Olive" data-image="https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/E477E3D0-F3F7-4469-8BF2-665958838D12.jpg"></div>
+                            <div class="color-swatch round" style="background-color: #263252;" data-name="Blue" data-image="https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/E477E3D0-F3F7-4469-8BF2-665958838D12.jpg"></div>
+                        </div>
+                    </div>
+
+                    <div class="qty-selector">
+                        <button type="button" id="qty-minus"><i class="fa-solid fa-minus"></i></button>
+                        <span id="qty-val">1</span>
+                        <button type="button" id="qty-plus"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+
+                    <div id="selection-error" class="error-msg"></div>
+
+                    <button type="button" class="btn-add-bag" id="add-to-bag-btn">
+                        <span>ADD TO BAG</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Size Chart Section (Bottom on Desktop & Mobile) -->
+            <section class="size-chart-section" aria-label="Size Chart">
+                <table class="size-chart-table">
+                    <thead>
+                        <tr>
+                            <th>SHORTS</th>
+                            <th>LENGTH</th>
+                            <th>WAIST</th>
+                            <th>HIP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>XS/6</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>S/8</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>M/10</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>L/12</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>XL/14</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-inner">
+                <div class="footer-left">
+                    <p>&copy; 2026 mentalmonster. All rights reserved.</p>
+                    <p>mentalmonster Pte. Ltd.</p>
+                    <br>
+                    <p class="legal-links">
+                        <a href="#" id="open-tos">Terms of Service</a> |
+                        <a href="#" id="open-privacy">Privacy Policy</a>
+                    </p>
+                </div>
+                <div class="footer-right">
+                    <h4 class="connect-heading">Connect with us</h4>
+                    <p>email: <a href="mailto:inquiries@mentalmonster.com">inquiries@mentalmonster.com</a></p>
+                    <p>number: +65 8686 5419</p>
+                    <p>socials: <a href="https://www.tiktok.com/@mentalmonster.sg" target="_blank">tiktok</a> | <a href="https://www.instagram.com/mentalmonster.sg/?hl=en" target="_blank">instagram</a></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Cream Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>YOUR BAG</h2>
+            <button type="button" id="close-cart">&times;</button>
+        </div>
+        <div id="cart-items-container" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total-row" id="cart-total-row" style="display:none; display: flex; justify-content: space-between; margin-bottom: 1rem; font-weight: 600; font-size: 1.2rem;">
+                <span>SUBTOTAL:</span>
+                <span id="cart-total-price">$0.00 SGD</span>
+            </div>
+            <button type="button" class="checkout-btn">CHECKOUT</button>
+        </div>
+    </div>
+
+    <!-- Cream Favourites Drawer -->
+    <div class="cart-overlay" id="fav-overlay"></div>
+    <div class="cart-drawer" id="fav-drawer">
+        <div class="cart-header">
+            <h2>FAVOURITES</h2>
+            <button type="button" id="close-favs">&times;</button>
+        </div>
+        <div id="fav-items-container" class="cart-items"></div>
+    </div>
+
+    <!-- Legal Modals (data-nosnippet prevents Google from pulling legal text into search summaries) -->
+    <div id="tos-modal" class="modal" data-nosnippet>
+        <div class="modal-content">
+            <span class="close-btn" aria-label="Close Terms of Service">&times;</span>
+            <h2>Terms of Service</h2>
+            <p class="legal-updated">Effective Date: November 2026</p>
+
+            <p>Welcome to <strong>mentalmonster</strong> (operated by mentalmonster Pte. Ltd., Singapore). By accessing mentalmonster.shop and placing an order for our fitness apparel, you agree to be bound by the following Terms of Service.</p>
+
+            <h3>1. Products &amp; Pricing</h3>
+            <p>All prices listed on mentalmonster.shop are in Singapore Dollars (SGD). We strive to display product colours, sizing, and imagery as accurately as possible, though slight variations may occur depending on your screen settings. All items are subject to availability, and we reserve the right to update pricing or discontinue items at any time.</p>
+
+            <h3>2. Orders &amp; Payment</h3>
+            <p>Payments are securely processed through Stripe. An order is confirmed once payment clears and you receive an automated order confirmation email with your unique Order ID. Promotional codes must be applied at checkout and cannot be retroactively added after an order is completed.</p>
+
+            <h3>3. Shipping &amp; Delivery (Singapore)</h3>
+            <p>We currently ship within Singapore. Standard Delivery takes an estimated 3–5 business days ($5.00 SGD, or complimentary for orders of $120.00 SGD and above), and Next Day Express Delivery takes 1 business day ($15.00 SGD). Please ensure your shipping address, postal code, and unit number are accurate at checkout. If you need to update your shipping details before dispatch, contact us immediately.</p>
+
+            <h3>4. Exchanges, Returns &amp; Defective Items</h3>
+            <p>Due to hygiene reasons for activewear and sports bras, all sales are generally final unless an item arrives damaged, defective, or incorrect. If you receive a faulty or wrong item, please reach out within 7 days of delivery with your Order ID and clear photos of the unworn garment with tags intact so we can arrange an exchange or resolution.</p>
+
+            <h3>5. Intellectual Property</h3>
+            <p>All logos, brand assets, product photography, graphics, and copy on mentalmonster.shop belong exclusively to mentalmonster Pte. Ltd. and may not be copied, reproduced, or used commercially without written permission.</p>
+
+            <h3>6. Governing Law &amp; Contact</h3>
+            <p>These Terms are governed by the laws of the Republic of Singapore. For order inquiries or shipping updates, email us at <a href="mailto:mentalmonster00@gmail.com">mentalmonster00@gmail.com</a> or <a href="mailto:inquiries@mentalmonster.com">inquiries@mentalmonster.com</a>, or WhatsApp/call <a href="tel:+6591128186">+65 9112 8186</a>.</p>
+        </div>
+    </div>
+
+    <div id="privacy-modal" class="modal" data-nosnippet>
+        <div class="modal-content">
+            <span class="close-btn" aria-label="Close Privacy Policy">&times;</span>
+            <h2>Privacy Policy</h2>
+            <p class="legal-updated">Effective Date: November 2026</p>
+
+            <p><strong>mentalmonster Pte. Ltd.</strong> respects your privacy and is committed to protecting your personal data in accordance with Singapore's Personal Data Protection Act 2012 (PDPA).</p>
+
+            <h3>1. Information We Collect</h3>
+            <p>When you place an order through our checkout, we collect the information necessary to process and deliver your purchase: your full name, email address, phone number, and Singapore shipping address (including postal code and unit number). On our website itself, your shopping bag and favourites list are stored locally in your browser's local storage for your convenience.</p>
+
+            <h3>2. Payment Security</h3>
+            <p>All card and digital wallet transactions are handled directly by <strong>Stripe</strong>. mentalmonster never sees, collects, or stores your full credit/debit card numbers or banking credentials on our servers.</p>
+
+            <h3>3. How We Use Your Data</h3>
+            <p>We use your personal information strictly to process and fulfill your orders, send automated order confirmation emails (via Resend), coordinate courier delivery, and assist you with customer support or shipping change requests. We do not sell, rent, or trade your personal data to third-party marketers.</p>
+
+            <h3>4. Third-Party Service Providers</h3>
+            <p>To operate our store reliably, necessary order details are shared only with essential infrastructure partners—including Stripe (payment processing), Resend (transactional receipt emails), and local delivery couriers—solely for completing your order.</p>
+
+            <h3>5. Data Retention &amp; Your Rights</h3>
+            <p>We retain order records only as long as required for fulfillment, accounting, and legal compliance in Singapore. Under the PDPA, you may request access to, correction of, or deletion of your personal data at any time by contacting us at <a href="mailto:mentalmonster00@gmail.com">mentalmonster00@gmail.com</a> or <a href="tel:+6591128186">+65 9112 8186</a>.</p>
+        </div>
+    </div>
+
+    <script>
+        // --- IMAGE ASSETS & BACKGROUND PRELOADER ---
+        const defaultShortsImage = 'https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/E477E3D0-F3F7-4469-8BF2-665958838D12.jpg';
+
+        // Placeholder colourway galleries (swap URLs when individual shorts photos are ready)
+        const colorGalleries = {
+            'Deep Grey': [
+                { src: defaultShortsImage, type: 'photo' }
+            ],
+            'Scarlett Red': [
+                { src: defaultShortsImage, type: 'photo' }
+            ],
+            'Espresso': [
+                { src: defaultShortsImage, type: 'photo' }
+            ],
+            'Black': [
+                { src: defaultShortsImage, type: 'photo' }
+            ],
+            'Olive': [
+                { src: defaultShortsImage, type: 'photo' }
+            ],
+            'Blue': [
+                { src: defaultShortsImage, type: 'photo' }
+            ]
+        };
+
+        // Preload colourway gallery images
+        Object.values(colorGalleries).flat().forEach(item => {
+            const preloader = new Image();
+            preloader.src = item.src;
+        });
+        // -----------------------------------
+
+        const colorSwatches = document.querySelectorAll('.color-swatch');
+
+        // Shared Memory
+        let cart = JSON.parse(localStorage.getItem('mm_cart')) || [];
+        let favs = JSON.parse(localStorage.getItem('mm_favs')) || [];
+
+        let selectedSize = null;
+        let selectedColor = 'Deep Grey';
+        let currentQty = 1;
+        let isFavourited = favs.some(f => f.id === 'cheeked-up-shorts');
+
+        const headerFavBadge = document.getElementById('header-fav-badge');
+        const cartBadge = document.getElementById('cart-badge');
+        const favBtn = document.getElementById('image-fav-btn');
+
+        function getProductUrl(item) {
+            if (item.url) return item.url;
+            if (item.id === 'cheeked-up-shorts' || item.name === 'Cheeked Up Shorts') return 'product-02.html';
+            return 'product-01.html';
+        }
+
+        function saveData() {
+            localStorage.setItem('mm_cart', JSON.stringify(cart));
+            localStorage.setItem('mm_favs', JSON.stringify(favs));
+            updateBadges();
+        }
+
+        function updateBadges() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            if (totalItems > 0) {
+                cartBadge.textContent = totalItems;
+                cartBadge.classList.add('active');
+            } else {
+                cartBadge.classList.remove('active');
+            }
+
+            if (favs.length > 0) {
+                headerFavBadge.textContent = favs.length;
+                headerFavBadge.classList.add('active');
+            } else {
+                headerFavBadge.classList.remove('active');
+            }
+        }
+
+        if (isFavourited && favBtn) {
+            favBtn.classList.add('active-fav');
+        }
+
+        // Favourites Crossfade Button Logic
+        if (favBtn) {
+            favBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+
+                isFavourited = !isFavourited;
+
+                favBtn.classList.remove('animating');
+                void favBtn.offsetWidth;
+                favBtn.classList.add('animating');
+
+                if (isFavourited) {
+                    favBtn.classList.add('active-fav');
+                    favs.push({
+                        id: 'cheeked-up-shorts',
+                        name: 'Cheeked Up Shorts',
+                        price: '$40.00 SGD',
+                        img: defaultShortsImage,
+                        url: 'product-02.html'
+                    });
+                } else {
+                    favBtn.classList.remove('active-fav');
+                    favs = favs.filter(item => item.id !== 'cheeked-up-shorts');
+                }
+
+                saveData();
+                renderFavs();
+            });
+        }
+
+        // --- COLOURWAY SLIDER GALLERY ---
+        const galleryViewport = document.getElementById('gallery-viewport');
+        const galleryTrack = document.getElementById('gallery-track');
+        const galleryPrevBtn = document.getElementById('gallery-prev');
+        const galleryNextBtn = document.getElementById('gallery-next');
+        const galleryDots = document.getElementById('gallery-dots');
+        const colorLabelDisplay = document.getElementById('color-label-display');
+
+        let fadeTimer = null;
+        let activeColorGallery = [];
+        let currentGalleryIndex = 0;
+        let activeRenderedColor = null;
+
+        function updateSliderPosition(animate = true) {
+            galleryTrack.style.transition = animate
+                ? 'transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1)'
+                : 'none';
+            galleryTrack.style.transform = `translateX(-${currentGalleryIndex * 100}%)`;
+
+            const dots = galleryDots.querySelectorAll('.gallery-dot');
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentGalleryIndex);
+            });
+
+            const hasMultiple = activeColorGallery.length > 1;
+            galleryPrevBtn.classList.toggle('visible', hasMultiple);
+            galleryNextBtn.classList.toggle('visible', hasMultiple);
+            galleryDots.classList.toggle('visible', hasMultiple);
+
+            galleryPrevBtn.classList.toggle('disabled', currentGalleryIndex === 0);
+            galleryNextBtn.classList.toggle('disabled', currentGalleryIndex === activeColorGallery.length - 1);
+        }
+
+        function goToGallerySlide(index) {
+            if (activeColorGallery.length === 0) return;
+            const clamped = Math.max(0, Math.min(index, activeColorGallery.length - 1));
+            currentGalleryIndex = clamped;
+            updateSliderPosition(true);
+        }
+
+        function renderColorGallery(colorName) {
+            const images = colorGalleries[colorName] || [];
+            activeColorGallery = images;
+            currentGalleryIndex = 0;
+            activeRenderedColor = colorName;
+
+            galleryTrack.innerHTML = images.map((item, idx) => `
+                <div class="gallery-slide">
+                    <img
+                        src="${item.src}"
+                        alt="Cheeked Up Shorts - ${colorName} (${idx + 1})"
+                        class="transparent-product-img ${item.type === 'cutout' ? 'slide-cutout' : 'slide-photo'}"
+                    >
+                </div>
+            `).join('');
+
+            galleryDots.innerHTML = images.map((_, idx) => `
+                <button
+                    type="button"
+                    class="gallery-dot ${idx === 0 ? 'active' : ''}"
+                    aria-label="View image ${idx + 1}"
+                    data-index="${idx}"
+                ></button>
+            `).join('');
+
+            galleryDots.querySelectorAll('.gallery-dot').forEach(dot => {
+                dot.addEventListener('click', () => {
+                    goToGallerySlide(Number(dot.getAttribute('data-index')));
+                });
+            });
+
+            updateSliderPosition(false);
+        }
+
+        // Render initial colourway gallery
+        renderColorGallery(selectedColor);
+
+        galleryPrevBtn.addEventListener('click', () => {
+            if (currentGalleryIndex > 0) goToGallerySlide(currentGalleryIndex - 1);
+        });
+
+        galleryNextBtn.addEventListener('click', () => {
+            if (currentGalleryIndex < activeColorGallery.length - 1) goToGallerySlide(currentGalleryIndex + 1);
+        });
+
+        // Mobile Touch Swipe Support (preserves vertical page scroll)
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchDeltaX = 0;
+        let isHorizontalSwipe = null;
+        let isDraggingGallery = false;
+
+        galleryViewport.addEventListener('touchstart', (e) => {
+            if (activeColorGallery.length <= 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            touchDeltaX = 0;
+            isHorizontalSwipe = null;
+            isDraggingGallery = true;
+            galleryTrack.style.transition = 'none';
+        }, { passive: true });
+
+        galleryViewport.addEventListener('touchmove', (e) => {
+            if (!isDraggingGallery) return;
+            const currentX = e.touches[0].clientX;
+            const currentY = e.touches[0].clientY;
+            const dx = currentX - touchStartX;
+            const dy = currentY - touchStartY;
+
+            if (isHorizontalSwipe === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+                isHorizontalSwipe = Math.abs(dx) > Math.abs(dy);
+            }
+
+            if (isHorizontalSwipe) {
+                e.preventDefault();
+                const atStart = currentGalleryIndex === 0 && dx > 0;
+                const atEnd = currentGalleryIndex === activeColorGallery.length - 1 && dx < 0;
+                touchDeltaX = (atStart || atEnd) ? dx * 0.28 : dx;
+
+                const width = galleryViewport.offsetWidth || 1;
+                const percentOffset = (touchDeltaX / width) * 100;
+                galleryTrack.style.transform = `translateX(${-(currentGalleryIndex * 100) + percentOffset}%)`;
+            }
+        }, { passive: false });
+
+        galleryViewport.addEventListener('touchend', () => {
+            if (!isDraggingGallery) return;
+            isDraggingGallery = false;
+
+            if (isHorizontalSwipe) {
+                const threshold = Math.min(55, (galleryViewport.offsetWidth || 300) * 0.18);
+                if (touchDeltaX < -threshold && currentGalleryIndex < activeColorGallery.length - 1) {
+                    goToGallerySlide(currentGalleryIndex + 1);
+                } else if (touchDeltaX > threshold && currentGalleryIndex > 0) {
+                    goToGallerySlide(currentGalleryIndex - 1);
+                } else {
+                    updateSliderPosition(true);
+                }
+            }
+            isHorizontalSwipe = null;
+        });
+
+        colorSwatches.forEach(swatch => {
+            swatch.addEventListener('click', () => {
+                clearTimeout(fadeTimer);
+
+                colorSwatches.forEach(s => s.classList.remove('active'));
+                swatch.classList.add('active');
+                selectedColor = swatch.getAttribute('data-name');
+                colorLabelDisplay.textContent = selectedColor.toUpperCase();
+
+                if (activeRenderedColor === selectedColor) {
+                    galleryViewport.style.opacity = 1;
+                    goToGallerySlide(0);
+                    return;
+                }
+
+                galleryViewport.style.opacity = 0;
+                fadeTimer = setTimeout(() => {
+                    renderColorGallery(selectedColor);
+                    galleryViewport.style.opacity = 1;
+                }, 450);
+            });
+        });
+        // ---------------------------------------------
+
+        const sizeBtns = document.querySelectorAll('.size-btn');
+        const qtyMinus = document.getElementById('qty-minus');
+        const qtyPlus = document.getElementById('qty-plus');
+        const qtyVal = document.getElementById('qty-val');
+
+        sizeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                sizeBtns.forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                selectedSize = btn.textContent;
+            });
+        });
+
+        qtyMinus.addEventListener('click', () => { if (currentQty > 1) { currentQty--; qtyVal.textContent = currentQty; }});
+        qtyPlus.addEventListener('click', () => { currentQty++; qtyVal.textContent = currentQty; });
+
+        // Add to Bag Logic
+        const addToBagBtn = document.getElementById('add-to-bag-btn');
+        const errorMsg = document.getElementById('selection-error');
+        let errorTimeout;
+
+        addToBagBtn.addEventListener('click', () => {
+            if (!selectedSize || !selectedColor) {
+                errorMsg.textContent = (!selectedSize && selectedColor) ? 'Please select a size.' :
+                                       (selectedSize && !selectedColor) ? 'Please select a colour.' : 'Please select a size and colour.';
+                errorMsg.classList.add('show');
+                clearTimeout(errorTimeout);
+                errorTimeout = setTimeout(() => errorMsg.classList.remove('show'), 4000);
+                return;
+            }
+            errorMsg.classList.remove('show');
+
+            const activeSwatchSrc = document.querySelector('.color-swatch.active').getAttribute('data-image');
+            const existingIndex = cart.findIndex(i => i.name === 'Cheeked Up Shorts' && i.size === selectedSize && i.color === selectedColor);
+
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += currentQty;
+            } else {
+                cart.push({ name: 'Cheeked Up Shorts', price: 40.00, size: selectedSize, color: selectedColor, qty: currentQty, img: activeSwatchSrc, url: 'product-02.html' });
+            }
+
+            saveData();
+
+            const originalContent = addToBagBtn.innerHTML;
+            addToBagBtn.innerHTML = '<span>ADDED!</span><i class="fa-solid fa-check"></i>';
+            addToBagBtn.style.backgroundColor = 'var(--gold-accent)';
+            addToBagBtn.style.color = 'var(--bg-dark)';
+
+            setTimeout(() => {
+                addToBagBtn.innerHTML = originalContent;
+                addToBagBtn.style.backgroundColor = '';
+                addToBagBtn.style.color = '';
+            }, 1500);
+
+            renderCart();
+        });
+
+        // Drawer Controls
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const openCartBtn = document.getElementById('open-cart');
+        const closeCartBtn = document.getElementById('close-cart');
+
+        const favDrawer = document.getElementById('fav-drawer');
+        const favOverlay = document.getElementById('fav-overlay');
+        const openFavBtn = document.getElementById('open-favs');
+        const closeFavBtn = document.getElementById('close-favs');
+
+        function toggleCart() { cartDrawer.classList.toggle('open'); cartOverlay.classList.toggle('show'); renderCart(); }
+        function toggleFavs() { favDrawer.classList.toggle('open'); favOverlay.classList.toggle('show'); renderFavs(); }
+
+        openCartBtn.addEventListener('click', (e) => { e.preventDefault(); toggleCart(); });
+        closeCartBtn.addEventListener('click', toggleCart);
+        cartOverlay.addEventListener('click', toggleCart);
+
+        openFavBtn.addEventListener('click', (e) => { e.preventDefault(); toggleFavs(); });
+        closeFavBtn.addEventListener('click', toggleFavs);
+        favOverlay.addEventListener('click', toggleFavs);
+
+        // Terms of Service & Privacy Policy Modals
+        const tosModal = document.getElementById('tos-modal');
+        const privacyModal = document.getElementById('privacy-modal');
+        const openTosBtn = document.getElementById('open-tos');
+        const openPrivacyBtn = document.getElementById('open-privacy');
+        const modalCloseBtns = document.querySelectorAll('.modal .close-btn');
+
+        function openModal(modal) {
+            if (!modal) return;
+            modal.classList.add('active-modal');
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAllModals() {
+            [tosModal, privacyModal].forEach(modal => {
+                if (modal) {
+                    modal.classList.remove('active-modal');
+                    modal.style.display = 'none';
+                }
+            });
+            document.body.style.overflow = '';
+        }
+
+        if (openTosBtn) {
+            openTosBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal(tosModal);
+            });
+        }
+
+        if (openPrivacyBtn) {
+            openPrivacyBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal(privacyModal);
+            });
+        }
+
+        modalCloseBtns.forEach(btn => {
+            btn.addEventListener('click', closeAllModals);
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === tosModal || e.target === privacyModal) {
+                closeAllModals();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeAllModals();
+        });
+
+        // Rendering & Swipe Logic
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartTotalRow = document.getElementById('cart-total-row');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+        const favItemsContainer = document.getElementById('fav-items-container');
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            saveData();
+            renderCart();
+        }
+
+        function removeFavItem(id) {
+            favs = favs.filter(item => item.id !== id);
+            if (id === 'cheeked-up-shorts' && favBtn) {
+                isFavourited = false;
+                favBtn.classList.remove('active-fav');
+            }
+            saveData();
+            renderFavs();
+        }
+
+        function updateCartQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                removeCartItem(index);
+            } else {
+                saveData();
+                renderCart();
+            }
+        }
+
+        function renderCart() {
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="empty-cart-msg">Your bag is empty.</p>';
+                cartTotalRow.style.display = 'none';
+                return;
+            }
+            let totalSum = 0;
+            cartItemsContainer.innerHTML = cart.map((item, index) => {
+                totalSum += (item.price * item.qty);
+                const productUrl = getProductUrl(item);
+                return `
+                <div class="cart-item-wrapper">
+                    <div class="cart-item">
+                        <div class="cart-item-img"><img src="${item.img}" alt="${item.name}"></div>
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p class="cart-variant">Size: <strong>${item.size}</strong> | Colour: <strong>${item.color}</strong></p>
+
+                            <div class="cart-qty-editor">
+                                <button type="button" class="qty-edit-btn" onclick="updateCartQty(${index}, -1)"><i class="fa-solid fa-minus"></i></button>
+                                <span class="qty-edit-val">${item.qty}</span>
+                                <button type="button" class="qty-edit-btn" onclick="updateCartQty(${index}, 1)"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+
+                            <p class="cart-price">$${(item.price * item.qty).toFixed(2)} SGD</p>
+                            <a href="${productUrl}" class="go-to-product-link">Go to product &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="cart-item-action">
+                        <button type="button" class="remove-btn" onclick="removeCartItem(${index})"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `}).join('');
+            cartTotalRow.style.display = 'flex';
+            cartTotalPrice.textContent = '$' + totalSum.toFixed(2) + ' SGD';
+            initSwipeables();
+        }
+
+        function renderFavs() {
+            if (favs.length === 0) {
+                favItemsContainer.innerHTML = '<p class="empty-cart-msg">Your favourites list is empty.</p>';
+                return;
+            }
+            favItemsContainer.innerHTML = favs.map(item => `
+                <div class="cart-item-wrapper">
+                    <a href="${getProductUrl(item)}" class="cart-item fav-link">
+                        <div class="cart-item-img"><img src="${item.img}" alt="${item.name}"></div>
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p class="cart-price">${item.price}</p>
+                            <p class="click-to-view">Click to view listing &rarr;</p>
+                        </div>
+                    </a>
+                    <div class="cart-item-action">
+                        <button type="button" class="remove-btn" onclick="removeFavItem('${item.id}')"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+            initSwipeables();
+        }
+
+        function initSwipeables() {
+            const wrappers = document.querySelectorAll('.cart-item-wrapper');
+            wrappers.forEach(wrapper => {
+                const action = wrapper.querySelector('.cart-item-action');
+                if (!action) return;
+                let startX = 0;
+                wrapper.addEventListener('touchstart', e => {
+                    startX = e.touches[0].clientX;
+                    action.style.transition = 'none';
+                }, {passive: true});
+                wrapper.addEventListener('touchmove', e => {
+                    let currentX = e.touches[0].clientX;
+                    let diff = startX - currentX;
+                    if (diff > 0 && diff <= 80) { action.style.transform = `translateX(-${diff}px)`; }
+                }, {passive: true});
+                wrapper.addEventListener('touchend', e => {
+                    action.style.transition = 'transform 0.3s ease';
+                    let diff = startX - e.changedTouches[0].clientX;
+                    if (diff > 40) action.style.transform = `translateX(-80px)`;
+                    else action.style.transform = `translateX(0)`;
+                });
+            });
+        }
+
+        // Init on load
+        updateBadges();
+
+        // Stripe Checkout Integration
+        const checkoutBtns = document.querySelectorAll('.checkout-btn');
+        checkoutBtns.forEach(btn => {
+            btn.addEventListener('click', async () => {
+                if (cart.length === 0) return;
+
+                btn.innerHTML = 'PROCESSING...';
+
+                const processingTimer = setTimeout(() => {
+                    btn.innerHTML = 'PROCESSING...<br><span style="font-size: 0.65rem; opacity: 0.8; font-weight: 400; text-transform: lowercase; letter-spacing: 1px;">(give us a while, this usually takes around 15 seconds!)</span>';
+                }, 3000);
+
+                try {
+                    const response = await fetch('https://mentalmonster-backend.onrender.com/create-checkout-session', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ cart: cart })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.url) {
+                        window.location.href = data.url;
+                    } else {
+                        clearTimeout(processingTimer);
+                        console.error('Stripe Error:', data.error);
+                        btn.innerHTML = 'CHECKOUT FAILED';
+                    }
+                } catch (e) {
+                    clearTimeout(processingTimer);
+                    console.error('Network Error:', e);
+                    btn.innerHTML = 'SERVER ERROR';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

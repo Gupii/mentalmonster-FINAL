@@ -159,7 +159,8 @@ app.post('/webhook', express.raw({ type: 'application/json' }), async (req, res)
 app.use(express.json());
 
 const storeItems = new Map([
-    ['Duality Sports Bra', { priceInCents: 4000 }]
+    ['Duality Sports Bra', { priceInCents: 4000 }],
+    ['Cheeked Up Shorts', { priceInCents: 4000 }]
 ]);
 
 app.post('/create-checkout-session', async (req, res) => {
