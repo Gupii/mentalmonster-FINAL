@@ -37,51 +37,6 @@ body::before {
     100% { opacity: 1; }
 }
 
-/* --- Top Announcement Ticker --- */
-.announcement-bar {
-    width: 100%;
-    overflow: hidden;
-    background-color: #0b0304;
-    border-bottom: 1px solid rgba(242, 226, 196, 0.18);
-    padding: 0.5rem 0;
-    position: relative;
-    z-index: 30;
-}
-
-.announcement-track {
-    display: flex;
-    width: max-content;
-    animation: marqueeScroll 32s linear infinite;
-}
-
-.announcement-bar:hover .announcement-track {
-    animation-play-state: paused;
-}
-
-.announcement-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 1.75rem;
-    padding-right: 1.75rem;
-    font-family: var(--font-ui);
-    font-size: 0.62rem;
-    font-weight: 500;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: var(--gold-accent);
-    white-space: nowrap;
-}
-
-.announcement-item .sep {
-    opacity: 0.55;
-    font-size: 0.5rem;
-}
-
-@keyframes marqueeScroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-}
-
 .page-wrapper {
     width: 100%; min-height: 100vh;
     display: flex; flex-direction: column;
@@ -108,7 +63,7 @@ a:hover { opacity: 0.7; }
 header {
     width: 100%; max-width: 1150px; margin: 0 auto; padding: 2.5rem 2rem 0.5rem;
     display: flex; justify-content: space-between; align-items: center;
-    position: relative; z-index: 20;
+    position: relative; z-index: 120;
 }
 .nav-left { display: flex; gap: 2.2rem; font-size: 0.75rem; letter-spacing: 2px; font-weight: 400; position: relative; }
 .nav-right { display: flex; gap: 2rem; font-size: 1.1rem; align-items: center; }
