@@ -134,6 +134,193 @@
                 max-height: 85vh;
             }
         }
+
+        /* Ultrawide Campaign Banner */
+        .campaign-banner {
+            display: block;
+            width: 100%;
+            margin: 0 auto 2.25rem;
+            border: 1px solid var(--card-border);
+            background-color: #0b0304;
+            overflow: hidden;
+            position: relative;
+            z-index: 5;
+            transition: border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .campaign-banner:hover {
+            opacity: 1;
+            border-color: rgba(242, 226, 196, 0.5);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+        }
+        .campaign-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .campaign-banner:hover img {
+            transform: scale(1.02);
+        }
+        .campaign-banner-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 1.15rem;
+            background: #0b0304;
+            border-top: 1px solid rgba(234, 221, 211, 0.14);
+            font-family: var(--font-ui);
+            font-size: 0.65rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--gold-accent);
+        }
+
+        /* Velvet Armour Campaign Film & Editorial Lookbook */
+        .editorial-showcase {
+            display: grid;
+            grid-template-columns: 0.88fr 1.12fr;
+            gap: 1.75rem;
+            margin: 3.5rem auto 0;
+            position: relative;
+            z-index: 5;
+            align-items: stretch;
+        }
+        .editorial-video-card {
+            position: relative;
+            border: 1px solid var(--card-border);
+            background: #090203;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .editorial-video-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 9 / 14;
+            max-height: 520px;
+            overflow: hidden;
+            background: #050102;
+        }
+        .editorial-video-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .video-mute-btn {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            z-index: 4;
+            background: rgba(11, 3, 4, 0.75);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(242, 226, 196, 0.35);
+            color: var(--gold-accent);
+            font-family: var(--font-ui);
+            font-size: 0.6rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 10px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .editorial-video-caption {
+            padding: 0.9rem 1rem;
+            border-top: 1px solid rgba(234, 221, 211, 0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-accent);
+        }
+        .editorial-lookbook-panel {
+            border: 1px solid var(--card-border);
+            background: rgba(11, 3, 4, 0.75);
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+        .lookbook-header {
+            text-align: left;
+        }
+        .lookbook-kicker {
+            display: block;
+            font-size: 0.62rem;
+            letter-spacing: 3px;
+            color: var(--gold-accent);
+            text-transform: uppercase;
+            margin-bottom: 0.45rem;
+        }
+        .lookbook-title {
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            color: var(--text-light);
+            margin-bottom: 0.65rem;
+        }
+        .lookbook-copy {
+            font-size: 0.8rem;
+            line-height: 1.65;
+            color: rgba(234, 221, 211, 0.75);
+        }
+        .lookbook-trio {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+        }
+        .lookbook-shot {
+            display: block;
+            aspect-ratio: 3 / 4;
+            overflow: hidden;
+            border: 1px solid rgba(234, 221, 211, 0.16);
+        }
+        .lookbook-shot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .lookbook-shot:hover { opacity: 1; }
+        .lookbook-shot:hover img { transform: scale(1.06); }
+        .lookbook-cta {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.9rem 1.5rem;
+            background-color: var(--text-light);
+            color: var(--bg-dark);
+            font-family: var(--font-ui);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: background-color 0.25s ease;
+        }
+        .lookbook-cta:hover {
+            opacity: 1;
+            background-color: var(--gold-accent);
+        }
+
+        @media (max-width: 768px) {
+            .campaign-banner { margin-bottom: 1.25rem; }
+            .campaign-banner-bar { padding: 0.55rem 0.75rem; font-size: 0.54rem; letter-spacing: 1.6px; }
+            .editorial-showcase { grid-template-columns: 1fr; gap: 1rem; margin-top: 2rem; }
+            .editorial-video-wrap { max-height: 440px; }
+            .editorial-lookbook-panel { padding: 1.15rem; gap: 1rem; }
+            .lookbook-trio { gap: 0.45rem; }
+            .lookbook-cta { width: 100%; justify-content: space-between; }
+        }
     </style>
     
     <!-- Google Fonts -->
@@ -158,6 +345,13 @@
     </div>
 
     <div class="page-wrapper">
+
+        <div class="announcement-bar" aria-label="Store announcements">
+            <div class="announcement-track">
+                <span class="announcement-item">VELVET ARMOUR OUT NOW <span class="sep">♦</span> FREE SG DELIVERY ON ORDERS $100+ <span class="sep">♦</span> USE CODE FIRSTBITE FOR 15% OFF <span class="sep">♦</span> NEXT DAY EXPRESS AVAILABLE <span class="sep">♦</span></span>
+                <span class="announcement-item" aria-hidden="true">VELVET ARMOUR OUT NOW <span class="sep">♦</span> FREE SG DELIVERY ON ORDERS $100+ <span class="sep">♦</span> USE CODE FIRSTBITE FOR 15% OFF <span class="sep">♦</span> NEXT DAY EXPRESS AVAILABLE <span class="sep">♦</span></span>
+            </div>
+        </div>
         
         <header>
             <nav class="nav-left" aria-label="Main menu">
@@ -212,6 +406,14 @@
                 </div>
             </section>
 
+            <a href="velvet-armour.html" class="campaign-banner" aria-label="Shop Velvet Armour Collection">
+                <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1796577304/da156ff4-591f-44c8-80e5-82ba6cde79f7.png" alt="Mental Monster Velvet Armour Campaign">
+                <div class="campaign-banner-bar">
+                    <span>VELVET ARMOUR • DROP 01</span>
+                    <span>EXPLORE COLLECTION &rarr;</span>
+                </div>
+            </a>
+
             <section class="collections-grid">
                 
                 <div class="card relentless-card">
@@ -240,6 +442,49 @@
                     </div>
                 </a>
 
+            </section>
+
+            <section class="editorial-showcase" aria-label="Velvet Armour Campaign Film and Lookbook">
+                <div class="editorial-video-card">
+                    <div class="editorial-video-wrap">
+                        <video id="campaign-video" autoplay muted loop playsinline preload="metadata" poster="https://res.cloudinary.com/bqio04wg/image/upload/v1794584804/IMG_9937.jpg">
+                            <source src="https://res.cloudinary.com/bqio04wg/video/upload/v1796577448/ssstik.io_1796577433310.mp4" type="video/mp4">
+                        </video>
+                        <button type="button" class="video-mute-btn" id="video-mute-btn" aria-label="Toggle campaign video sound">
+                            <i class="fa-solid fa-volume-xmark"></i>
+                            <span>SOUND</span>
+                        </button>
+                    </div>
+                    <div class="editorial-video-caption">
+                        <span>VELVET ARMOUR IN MOTION</span>
+                        <span>SG DROP</span>
+                    </div>
+                </div>
+
+                <div class="editorial-lookbook-panel">
+                    <div class="lookbook-header">
+                        <span class="lookbook-kicker">Editorial Lookbook</span>
+                        <h3 class="lookbook-title">BUILT FOR THE HURDLES</h3>
+                        <p class="lookbook-copy">
+                            Sculpted silhouettes engineered for training days and late-night sessions. Explore the Duality Sports Bra and Cheeked Up Shorts from our Velvet Armour capsule.
+                        </p>
+                    </div>
+                    <div class="lookbook-trio">
+                        <a href="product-01.html" class="lookbook-shot">
+                            <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1794584804/IMG_9937.jpg" alt="Duality Sports Bra Lookbook">
+                        </a>
+                        <a href="product-01.html" class="lookbook-shot">
+                            <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1794584799/IMG_9951.jpg" alt="Velvet Armour Editorial">
+                        </a>
+                        <a href="product-02.html" class="lookbook-shot">
+                            <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1794584799/IMG_9940.jpg" alt="Cheeked Up Shorts Lookbook">
+                        </a>
+                    </div>
+                    <a href="velvet-armour.html" class="lookbook-cta">
+                        <span>SHOP VELVET ARMOUR</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
             </section>
 
             <div class="bottom-mark">
@@ -284,6 +529,10 @@
             <p class="empty-cart-msg">Your bag is empty.</p>
         </div>
         <div class="cart-footer">
+            <div class="cart-shipping-progress" id="cart-shipping-progress" style="display:none;">
+                <p class="cart-shipping-text" id="cart-shipping-text"></p>
+                <div class="cart-shipping-track"><div class="cart-shipping-fill" id="cart-shipping-fill"></div></div>
+            </div>
             <div class="cart-total-row" id="cart-total-row" style="display:none; display: flex; justify-content: space-between; margin-bottom: 1rem; font-weight: 600; font-size: 1.2rem;">
                 <span>SUBTOTAL:</span>
                 <span id="cart-total-price">$0.00 SGD</span>
@@ -494,6 +743,9 @@
         const cartItemsContainer = document.getElementById('cart-items-container');
         const cartTotalRow = document.getElementById('cart-total-row');
         const cartTotalPrice = document.getElementById('cart-total-price');
+        const cartShippingProgress = document.getElementById('cart-shipping-progress');
+        const cartShippingText = document.getElementById('cart-shipping-text');
+        const cartShippingFill = document.getElementById('cart-shipping-fill');
         const favItemsContainer = document.getElementById('fav-items-container');
 
         function removeCartItem(index) {
@@ -528,6 +780,7 @@
             if (cart.length === 0) {
                 cartItemsContainer.innerHTML = '<p class="empty-cart-msg">Your bag is empty.</p>';
                 cartTotalRow.style.display = 'none';
+                if (cartShippingProgress) cartShippingProgress.style.display = 'none';
                 return;
             }
             let totalSum = 0;
@@ -560,6 +813,15 @@
             `}).join('');
             cartTotalRow.style.display = 'flex';
             cartTotalPrice.textContent = '$' + totalSum.toFixed(2) + ' SGD';
+            if (cartShippingProgress) {
+                cartShippingProgress.style.display = 'block';
+                const remaining = Math.max(0, 100 - totalSum);
+                const pct = Math.min(100, (totalSum / 100) * 100);
+                cartShippingFill.style.width = pct + '%';
+                cartShippingText.textContent = remaining > 0
+                    ? `Add $${remaining.toFixed(2)} SGD more for FREE SG Delivery`
+                    : '✓ Free SG Delivery Unlocked!';
+            }
             initSwipeables();
         }
 
@@ -608,6 +870,18 @@
                     if (diff > 40) action.style.transform = `translateX(-80px)`;
                     else action.style.transform = `translateX(0)`;
                 });
+            });
+        }
+
+        // Campaign Video Sound Toggle
+        const campaignVideo = document.getElementById('campaign-video');
+        const videoMuteBtn = document.getElementById('video-mute-btn');
+        if (campaignVideo && videoMuteBtn) {
+            videoMuteBtn.addEventListener('click', () => {
+                campaignVideo.muted = !campaignVideo.muted;
+                videoMuteBtn.innerHTML = campaignVideo.muted
+                    ? '<i class="fa-solid fa-volume-xmark"></i><span>SOUND</span>'
+                    : '<i class="fa-solid fa-volume-high"></i><span>MUTE</span>';
             });
         }
 

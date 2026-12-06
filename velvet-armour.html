@@ -79,7 +79,21 @@
             display: block;
             object-fit: cover;
             object-position: center center;
-            transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.45s ease;
+        }
+
+        .product-square-media img.hover-img {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            object-position: center 20%;
+        }
+
+        @media (hover: hover) {
+            .product-square-card:hover .product-square-media img.hover-img {
+                opacity: 1;
+                transform: scale(1.04);
+            }
         }
 
         .product-square-media img.duality-cover-img {
@@ -289,6 +303,13 @@
 
     <div class="page-wrapper">
 
+        <div class="announcement-bar" aria-label="Store announcements">
+            <div class="announcement-track">
+                <span class="announcement-item">VELVET ARMOUR OUT NOW <span class="sep">♦</span> FREE SG DELIVERY ON ORDERS $100+ <span class="sep">♦</span> USE CODE FIRSTBITE FOR 15% OFF <span class="sep">♦</span> NEXT DAY EXPRESS AVAILABLE <span class="sep">♦</span></span>
+                <span class="announcement-item" aria-hidden="true">VELVET ARMOUR OUT NOW <span class="sep">♦</span> FREE SG DELIVERY ON ORDERS $100+ <span class="sep">♦</span> USE CODE FIRSTBITE FOR 15% OFF <span class="sep">♦</span> NEXT DAY EXPRESS AVAILABLE <span class="sep">♦</span></span>
+            </div>
+        </div>
+
         <header>
             <nav class="nav-left" aria-label="Main menu">
                 <button type="button" class="menu-toggle-btn" id="menu-toggle-btn" aria-expanded="false" aria-controls="site-menu-panel">
@@ -342,6 +363,7 @@
                 <a href="product-01.html" class="product-square-card">
                     <div class="product-square-media">
                         <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1795888879/864D00EB-0223-4984-97EB-7200BFBFBA6F.jpg" alt="Duality Sports Bra" class="duality-cover-img">
+                        <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1794584804/IMG_9937.jpg" alt="Duality Sports Bra Alternate View" class="hover-img">
                     </div>
                     <div class="product-square-info">
                         <h2 class="product-square-title">DUALITY</h2>
@@ -359,6 +381,7 @@
                 <a href="product-02.html" class="product-square-card">
                     <div class="product-square-media">
                         <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1794584800/IMG_9939.jpg" alt="Cheeked Up Shorts" class="shorts-cover-img">
+                        <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1796112552/F220B9EC-9720-4368-B6D8-C755CB8C62ED.jpg" alt="Cheeked Up Shorts Alternate View" class="hover-img">
                     </div>
                     <div class="product-square-info">
                         <h2 class="product-square-title">CHEEKED UP</h2>
@@ -417,6 +440,10 @@
             <p class="empty-cart-msg">Your bag is empty.</p>
         </div>
         <div class="cart-footer">
+            <div class="cart-shipping-progress" id="cart-shipping-progress" style="display:none;">
+                <p class="cart-shipping-text" id="cart-shipping-text"></p>
+                <div class="cart-shipping-track"><div class="cart-shipping-fill" id="cart-shipping-fill"></div></div>
+            </div>
             <div class="cart-total-row" id="cart-total-row" style="display:none; display: flex; justify-content: space-between; margin-bottom: 1rem; font-weight: 600; font-size: 1.2rem;">
                 <span>SUBTOTAL:</span>
                 <span id="cart-total-price">$0.00 SGD</span>
@@ -633,6 +660,9 @@
         const cartItemsContainer = document.getElementById('cart-items-container');
         const cartTotalRow = document.getElementById('cart-total-row');
         const cartTotalPrice = document.getElementById('cart-total-price');
+        const cartShippingProgress = document.getElementById('cart-shipping-progress');
+        const cartShippingText = document.getElementById('cart-shipping-text');
+        const cartShippingFill = document.getElementById('cart-shipping-fill');
         const favItemsContainer = document.getElementById('fav-items-container');
 
         function removeCartItem(index) {
@@ -661,6 +691,7 @@
             if (cart.length === 0) {
                 cartItemsContainer.innerHTML = '<p class="empty-cart-msg">Your bag is empty.</p>';
                 cartTotalRow.style.display = 'none';
+                if (cartShippingProgress) cartShippingProgress.style.display = 'none';
                 return;
             }
             let totalSum = 0;
@@ -692,6 +723,15 @@
             `}).join('');
             cartTotalRow.style.display = 'flex';
             cartTotalPrice.textContent = '$' + totalSum.toFixed(2) + ' SGD';
+            if (cartShippingProgress) {
+                cartShippingProgress.style.display = 'block';
+                const remaining = Math.max(0, 100 - totalSum);
+                const pct = Math.min(100, (totalSum / 100) * 100);
+                cartShippingFill.style.width = pct + '%';
+                cartShippingText.textContent = remaining > 0
+                    ? `Add $${remaining.toFixed(2)} SGD more for FREE SG Delivery`
+                    : '✓ Free SG Delivery Unlocked!';
+            }
             initSwipeables();
         }
 

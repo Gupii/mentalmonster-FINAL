@@ -375,6 +375,13 @@
     </div>
 
     <div class="page-wrapper">
+
+        <div class="announcement-bar" aria-label="Store announcements">
+            <div class="announcement-track">
+                <span class="announcement-item">VELVET ARMOUR OUT NOW <span class="sep">♦</span> FREE SG DELIVERY ON ORDERS $100+ <span class="sep">♦</span> USE CODE FIRSTBITE FOR 15% OFF <span class="sep">♦</span> NEXT DAY EXPRESS AVAILABLE <span class="sep">♦</span></span>
+                <span class="announcement-item" aria-hidden="true">VELVET ARMOUR OUT NOW <span class="sep">♦</span> FREE SG DELIVERY ON ORDERS $100+ <span class="sep">♦</span> USE CODE FIRSTBITE FOR 15% OFF <span class="sep">♦</span> NEXT DAY EXPRESS AVAILABLE <span class="sep">♦</span></span>
+            </div>
+        </div>
         
         <header>
             <nav class="nav-left" aria-label="Main menu">
@@ -489,6 +496,27 @@
                         <span>ADD TO BAG</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
+
+                    <div class="product-accordions">
+                        <details class="product-accordion-item">
+                            <summary>Fit &amp; Fabric <i class="fa-solid fa-plus"></i></summary>
+                            <div class="product-accordion-body">
+                                Buttery-soft sculpted activewear blend engineered for light-to-medium support, breathable compression, and a flattering contrast neckline.
+                            </div>
+                        </details>
+                        <details class="product-accordion-item">
+                            <summary>Care Instructions <i class="fa-solid fa-plus"></i></summary>
+                            <div class="product-accordion-body">
+                                Cold gentle machine wash or hand wash inside out with similar colours. Do not bleach, tumble dry, or iron.
+                            </div>
+                        </details>
+                        <details class="product-accordion-item">
+                            <summary>SG Shipping &amp; Returns <i class="fa-solid fa-plus"></i></summary>
+                            <div class="product-accordion-body">
+                                Standard SG Delivery takes 3–5 business days ($5.00 SGD, or free on orders $100+). Next Day Express is $15.00 SGD. All activewear sales are final for hygiene reasons unless defective.
+                            </div>
+                        </details>
+                    </div>
                 </div>
             </section>
 
@@ -569,6 +597,10 @@
         </div>
         <div id="cart-items-container" class="cart-items"></div>
         <div class="cart-footer">
+            <div class="cart-shipping-progress" id="cart-shipping-progress" style="display:none;">
+                <p class="cart-shipping-text" id="cart-shipping-text"></p>
+                <div class="cart-shipping-track"><div class="cart-shipping-fill" id="cart-shipping-fill"></div></div>
+            </div>
             <div class="cart-total-row" id="cart-total-row" style="display:none; display: flex; justify-content: space-between; margin-bottom: 1rem; font-weight: 600; font-size: 1.2rem;">
                 <span>SUBTOTAL:</span>
                 <span id="cart-total-price">$0.00 SGD</span>
@@ -1118,6 +1150,9 @@
         const cartItemsContainer = document.getElementById('cart-items-container');
         const cartTotalRow = document.getElementById('cart-total-row');
         const cartTotalPrice = document.getElementById('cart-total-price');
+        const cartShippingProgress = document.getElementById('cart-shipping-progress');
+        const cartShippingText = document.getElementById('cart-shipping-text');
+        const cartShippingFill = document.getElementById('cart-shipping-fill');
         const favItemsContainer = document.getElementById('fav-items-container');
 
         function removeCartItem(index) {
@@ -1156,6 +1191,7 @@
             if (cart.length === 0) {
                 cartItemsContainer.innerHTML = '<p class="empty-cart-msg">Your bag is empty.</p>';
                 cartTotalRow.style.display = 'none';
+                if (cartShippingProgress) cartShippingProgress.style.display = 'none';
                 return;
             }
             let totalSum = 0;
@@ -1187,6 +1223,15 @@
             `}).join('');
             cartTotalRow.style.display = 'flex';
             cartTotalPrice.textContent = '$' + totalSum.toFixed(2) + ' SGD';
+            if (cartShippingProgress) {
+                cartShippingProgress.style.display = 'block';
+                const remaining = Math.max(0, 100 - totalSum);
+                const pct = Math.min(100, (totalSum / 100) * 100);
+                cartShippingFill.style.width = pct + '%';
+                cartShippingText.textContent = remaining > 0
+                    ? `Add $${remaining.toFixed(2)} SGD more for FREE SG Delivery`
+                    : '✓ Free SG Delivery Unlocked!';
+            }
             initSwipeables();
         }
 
