@@ -4,7 +4,7 @@ Guidance for AI agents working in the **Mental Monster** repository.
 
 ## Project Overview
 
-**Mental Monster** (`mentalmonster.shop`, MentalMonster Pte. Ltd., Singapore) is a fitness apparel storefront and Stripe checkout backend.
+**Mental Monster** (`mentalmonster.shop`, Mental Monster LLP, Singapore) is a fitness apparel storefront and Stripe checkout backend.
 
 - **Frontend**: Static multi-page HTML, CSS, and vanilla JavaScript (no bundler or build step). Media assets are hosted on Cloudinary (`res.cloudinary.com/bqio04wg`).
 - **Backend**: Node.js + Express 5 (`server.js`, CommonJS) deployed on Render (`https://mentalmonster-backend.onrender.com`), handling Stripe Checkout creation, Stripe webhooks, Resend transactional email receipts, and Telegram order alerts.
