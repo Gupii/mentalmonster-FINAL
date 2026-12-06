@@ -383,47 +383,6 @@ header {
 }
 .btn-add-bag:hover::after, .checkout-btn:hover::after { left: 130%; }
 
-/* Product Details Accordion */
-.product-accordions {
-    width: 100%;
-    max-width: 380px;
-    margin-top: 1.75rem;
-    border-top: 1px solid rgba(234, 221, 211, 0.16);
-}
-.product-accordion-item {
-    border-bottom: 1px solid rgba(234, 221, 211, 0.16);
-}
-.product-accordion-item summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 0.9rem 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: var(--font-ui);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--text-light);
-    transition: color 0.2s ease;
-}
-.product-accordion-item summary::-webkit-details-marker { display: none; }
-.product-accordion-item summary:hover,
-.product-accordion-item[open] summary { color: var(--gold-accent); }
-.product-accordion-item summary i {
-    font-size: 0.65rem;
-    transition: transform 0.25s ease;
-}
-.product-accordion-item[open] summary i { transform: rotate(45deg); }
-.product-accordion-body {
-    padding: 0 0 1rem;
-    font-family: var(--font-ui);
-    font-size: 0.78rem;
-    line-height: 1.65;
-    color: rgba(234, 221, 211, 0.75);
-}
-
 /* --- CART & FAVOURITES DRAWER UI --- */
 .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 998; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
 .cart-overlay.show { opacity: 1; visibility: visible; }
