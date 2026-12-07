@@ -188,47 +188,6 @@
             opacity: 0.8;
         }
 
-        /* Ultrawide Campaign Banner */
-        .campaign-banner {
-            display: block;
-            width: 100%;
-            margin: 0 auto 2.25rem;
-            border: 1px solid var(--card-border);
-            background-color: #0b0304;
-            overflow: hidden;
-            position: relative;
-            z-index: 5;
-            transition: border-color 0.35s ease, box-shadow 0.35s ease;
-        }
-        .campaign-banner:hover {
-            opacity: 1;
-            border-color: rgba(242, 226, 196, 0.5);
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
-        }
-        .campaign-banner img {
-            width: 100%;
-            height: auto;
-            display: block;
-            object-fit: cover;
-            transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-        .campaign-banner:hover img {
-            transform: scale(1.02);
-        }
-        .campaign-banner-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.7rem 1.15rem;
-            background: #0b0304;
-            border-top: 1px solid rgba(234, 221, 211, 0.14);
-            font-family: var(--font-ui);
-            font-size: 0.65rem;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            color: var(--gold-accent);
-        }
-
         @media (max-width: 768px) {
             .promo-strip {
                 margin-bottom: 1.25rem;
@@ -244,8 +203,6 @@
                 font-size: 0.62rem;
                 padding: 0.32rem 0.65rem;
             }
-            .campaign-banner { margin-bottom: 1.25rem; }
-            .campaign-banner-bar { padding: 0.55rem 0.75rem; font-size: 0.54rem; letter-spacing: 1.6px; }
         }
     </style>
     
@@ -332,14 +289,6 @@
                     <span class="copy-hint" id="copy-firstbite-hint">COPY</span>
                 </button>
             </div>
-
-            <a href="velvet-armour.html" class="campaign-banner" aria-label="Shop Velvet Armour Collection">
-                <img src="https://res.cloudinary.com/bqio04wg/image/upload/v1796577304/da156ff4-591f-44c8-80e5-82ba6cde79f7.png" alt="Mental Monster Velvet Armour Campaign">
-                <div class="campaign-banner-bar">
-                    <span>VELVET ARMOUR • DROP 01</span>
-                    <span>EXPLORE COLLECTION &rarr;</span>
-                </div>
-            </a>
 
             <section class="collections-grid">
                 
